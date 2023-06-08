@@ -34,7 +34,7 @@ Then, put the robot in a correct position, using
 ```
 motion.moveInit()
 ```
-Finally, use the method `moveTo(x, y, $\theta$)` to make the robot walk. This will make the robot move to the given pose in the ground plane, relative to the robot frame. The parameters are the distance along the X axis (meters), the distance along the Y axis (meters), and the rotation around the Z axis (radians). 
+Finally, use the method `moveTo(x, y, theta)` to make the robot walk. This will make the robot move to the given pose in the ground plane, relative to the robot frame. The parameters are the distance along the X axis (meters), the distance along the Y axis (meters), and the rotation around the Z axis (radians). 
 
 <p align="center"> <img width="314" alt="Screenshot 2023-06-08 at 11 15 27" src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/4c8fe52d-9167-41c2-95c3-be0f5d7dc852"> </p>
 
