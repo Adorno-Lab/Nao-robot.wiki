@@ -7,9 +7,9 @@ $ export PYTHONPATH=${PYTHONPATH}:/path/to/python-sdk/lib/python2.7/site-package
 $ export DYLD_LIBRARY_PATH=${DYLD_LIBRARY_PATH}:/path/to/python-sdk/lib
 ```
 
-You can now import the library in your Python script using `import naoqi`.
+You should now be able to import the library in your Python script using `import naoqi`.
 
-The tutorials from Aldebaran documentation used in this tutorial can be found [here](http://doc.aldebaran.com/2-1/dev/python/tutorials.html#python-tutorials) and [here](http://doc.aldebaran.com/2-1/getting_started/helloworld_python.html). Check key concepts of the NAOqi framework [here](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#naoqi-overview).
+The tutorials from Aldebaran documentation used as references can be found [here](http://doc.aldebaran.com/2-1/dev/python/tutorials.html#python-tutorials) and [here](http://doc.aldebaran.com/2-1/getting_started/helloworld_python.html). Check key concepts of the NAOqi framework [here](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#naoqi-overview) and a complete example script [here](https://github.com/Adorno-Lab/Nao-robot/blob/main/first-steps.py).
 
 ## Making NAO speak:
 
@@ -61,8 +61,6 @@ With `post`, you can also wait until a task is finished, using the `wait()` meth
 id_motion = motion.post.moveTo(0.5, 0, 0)
 motion.wait(id_motion, 0)
 ```
-
-You can check a complete script [here](https://github.com/Adorno-Lab/Nao-robot/blob/main/first-steps.py).
 
 
  
