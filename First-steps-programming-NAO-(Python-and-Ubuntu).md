@@ -62,7 +62,7 @@ id_motion = motion.post.moveTo(0.5, 0, 0)
 motion.wait(id_motion, 0)
 ```
 
-You can check a complete script here. >>>>>>>LINK SCRIPT HERE<<<<<<
+You can check a complete script [here](https://github.com/Adorno-Lab/Nao-robot/blob/main/first-steps.py).
 
 
  
