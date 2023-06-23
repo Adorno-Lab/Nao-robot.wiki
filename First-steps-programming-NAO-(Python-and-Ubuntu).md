@@ -1,4 +1,4 @@
-_Note: This tutorial was tested on a Ubuntu 20.04.6 LTS (64 bits) using the NAOqi 2.8.6 Python SDK._
+_Note: This tutorial was tested on a Ubuntu 20.04.6 LTS (64 bits) machine with the NAOqi 2.8.6 Python SDK._
 
 ---
 
