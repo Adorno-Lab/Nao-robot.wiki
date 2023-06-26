@@ -14,11 +14,11 @@ To set them globally (so you do not have to set them in every new section), you 
 
 You should now be able to import the library in your Python script using `import naoqi`.
 
-The tutorials from Aldebaran documentation used as references can be found [here](http://doc.aldebaran.com/2-1/dev/python/tutorials.html#python-tutorials) and [here](http://doc.aldebaran.com/2-1/getting_started/helloworld_python.html). Check key concepts of the NAOqi framework [here](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#naoqi-overview) and a complete example script [here](https://github.com/Adorno-Lab/Nao-robot/blob/main//examples/first-steps.py).
+The tutorials from Aldebaran documentation used as references can be found [here](http://doc.aldebaran.com/2-1/dev/python/tutorials.html#python-tutorials) and [here](http://doc.aldebaran.com/2-1/getting_started/helloworld_python.html). Check a complete example script [here](https://github.com/Adorno-Lab/Nao-robot/blob/main//examples/first-steps.py).
 
 ## Making NAO speak:
 
-The ALProxy object lets you create a [proxy](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#proxy) to a module, which means you will have access to all the methods of it. A list with all the modules, divided by category, can be found [here](http://doc.aldebaran.com/2-1/naoqi/index.html). To create the ALProxy object, you will need the name of the module, the IP address of your robot, and the port on which NAOqi listens (9559 by default): `ALProxy(name, ip, port)`.
+The ALProxy object lets you create a [proxy](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#proxy) to a module, which means you will have access to all the methods of it. To create the ALProxy object, you will need the name of the module, the IP address of your robot, and the port on which NAOqi listens (9559 by default): `ALProxy(name, ip, port)`.
 
 
 The NAOqi module dedicated to robot speech is the [ALTextToSpeech](http://doc.aldebaran.com/2-1/naoqi/audio/altexttospeech.html#altexttospeech) and the `say()` method makes the robot pronounce the string given as parameter. So, to make NAO speak:
