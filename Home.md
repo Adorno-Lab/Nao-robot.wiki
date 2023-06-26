@@ -1,6 +1,6 @@
 _Welcome to the NAO robot wiki page!_
 
-Here you will find some tutorials to learn how to work with it. If this is your first time working with NAO, check the [first steps tutorial](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)), using Ubuntu and Python.
+Here you will find some tutorials to learn how to work with it. If this is your first time programming NAO, check the [first steps tutorial](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)), using Ubuntu and Python.
 
 ***
 
