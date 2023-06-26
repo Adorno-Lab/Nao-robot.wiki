@@ -18,7 +18,7 @@ The tutorials from Aldebaran documentation used as references can be found [here
 
 ## Making NAO speak:
 
-The ALProxy object lets you create a [proxy](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#proxy) to a module, which means you will have access to all the methods of it. To create the ALProxy object, you will need the name of the module, the IP address of your robot, and the port on which NAOqi listens (9559 by default): `ALProxy(name, ip, port)`.
+The ALProxy object lets you create a [proxy](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#proxy) to a [module](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#modules), which means you will have access to all its methods. To create the ALProxy object, you will need the name of the module, the IP address of your robot, and the port on which NAOqi listens (9559 by default): `ALProxy(name, ip, port)`.
 
 
 The NAOqi module dedicated to robot speech is the [ALTextToSpeech](http://doc.aldebaran.com/2-1/naoqi/audio/altexttospeech.html#altexttospeech) and the `say()` method makes the robot pronounce the string given as parameter. So, to make NAO speak:
