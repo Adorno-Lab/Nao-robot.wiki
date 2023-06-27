@@ -6,6 +6,7 @@ Here you will find some tutorials to learn how to work with it. If this is your 
 
 #### Some useful links from the Aldebaran documentation:
 
+* [Glossary](http://doc.aldebaran.com/2-1/glossary.html)
 * [Key concepts of the NAOqi framework](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#naoqi-overview)
 * [List of robot's actuators and sensors](http://doc.aldebaran.com/2-1/family/nao_dcm/actuator_sensor_names.html#actuator-sensor-list-nao)
 * [List of NAOqi modules, divided by category](http://doc.aldebaran.com/2-1/naoqi/index.html)
