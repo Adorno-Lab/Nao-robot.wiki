@@ -1,0 +1,57 @@
+There are a few options to control NAO's movements. First, you can send the robot to one of the [predefined postures](http://doc.aldebaran.com/2-1/family/robots/postures_robot.html) using the [ALRobotPosture](http://doc.aldebaran.com/2-1/naoqi/motion/alrobotposture.html#alrobotposture) module:
+
+```python
+posture_proxy = ALProxy("ALRobotPosture", ROBOT_IP, PORT)
+posture_proxy.goToPosture("Stand", 0.5)
+```
+
+### Cartesian control with Whole Body Balancer
+
+[Whole Body Balancer](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html) is a tool to generate safe and natural motion, taking into account all joints of the robot and not only the ones that are being directly controlled. During the movement, the next conditions [are followed](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html#case-3-safe-cartesian-control):
+* Keep the two feet fixed and on the ground,
+* Keep balance,
+* Redundancy (reach the target by keeping the pose as similar as possible to the init pose).
+
+You can use the method [wbEnableEffectorControl](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody-api.html#ALMotionProxy::wbEnableEffectorControl__ssCR.bCR) to control head orientation and arms positions. If the desired position/orientation is unfeasible, the target is updated to the nearest possible.
+
+An [_Effector_](http://doc.aldebaran.com/2-1/glossary.html#term-effector) in the Aldebaran Documentation is a predefined 3D point in the robot and it's generally the end of a [_chain_](http://doc.aldebaran.com/2-1/glossary.html#term-chain). You can find more information about effectors and chains [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain).
+
+#### Left and right arms
+
+First, activate arm tracking using its name ("LArm" or "RArm"). The method `wbEnableEffectorControl` implicitly activates the Whole Body Balancer.
+
+```python
+motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
+motion_proxy.wbEnableEffectorControl("LArm", True)
+```
+
+The points related to "LArm" and "RArm" are inside the respective hand. To set the target position of the arm, the parameters are the x, y, and z axis absolute coordinates in meters relative to the [FRAME_ROBOT](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#frames). 
+
+The method `wbSetEffectorControl` is non blocking, so you might want to use `time.sleep()` to allow the arm to arrive at the target position. The recommended minimum period between two successive commands is 0.2 seconds.
+
+
+```python
+target = [x, y, z]
+motion_proxy.wbSetEffectorControl("LArm", target)
+```
+
+Finally, deactivate arm tracking:
+
+```python
+motion_proxy.wbEnableEffectorControl("LArm", False)
+```
+
+
+#### Head
+
+The steps are as the ones used to control an arm, but for the head we control its orientation. The effector is called "Head" and the point associated to it is at the neck joint. The target is the rotation around x, y, and z axis in radians relative to the FRAME_ROBOT.
+
+```python
+motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
+motion_proxy.wbEnableEffectorControl("Head", True)
+
+target = [wx, wy, wz]
+motion_proxy.wbSetEffectorControl("Head", target)
+
+motion_proxy.wbEnableEffectorControl("Head", False)
+```
