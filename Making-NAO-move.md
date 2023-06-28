@@ -5,9 +5,9 @@ posture_proxy = ALProxy("ALRobotPosture", ROBOT_IP, PORT)
 posture_proxy.goToPosture("Stand", 0.5)
 ```
 
-### Cartesian control with Whole Body Balancer
+## Cartesian control with Whole Body Balancer
 
-[Whole Body Balancer](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html) is a tool to generate safe and natural motion, taking into account all joints of the robot and not only the ones that are being directly controlled. During the movement, the next conditions [are followed](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html#case-3-safe-cartesian-control):
+[Whole Body Balancer](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html) is a tool to generate safe and natural motion, taking into account all joints of the robot and not only the ones that are being directly controlled. During the movement, [the next conditions are followed](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html#case-3-safe-cartesian-control):
 * Keep the two feet fixed and on the ground,
 * Keep balance,
 * Redundancy (reach the target by keeping the pose as similar as possible to the init pose).
@@ -16,7 +16,7 @@ You can use the method [wbEnableEffectorControl](http://doc.aldebaran.com/2-1/na
 
 An [_Effector_](http://doc.aldebaran.com/2-1/glossary.html#term-effector) in the Aldebaran Documentation is a predefined 3D point in the robot and it's generally the end of a [_chain_](http://doc.aldebaran.com/2-1/glossary.html#term-chain). You can find more information about effectors and chains [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain).
 
-#### Left and right arms
+### Left and right arms
 
 First, activate arm tracking using its name ("LArm" or "RArm"). The method `wbEnableEffectorControl` implicitly activates the Whole Body Balancer.
 
@@ -48,7 +48,7 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 * y axis RArm: [-0.10, 0.05] meters
 * z axis: [-0.10, 0.10] meters
 
-#### Head
+### Head
 
 The steps are as the ones used to control an arm, but for the head we control its orientation. The effector is called "Head" and the point associated to it is at the neck joint. The target is the rotation around x, y, and z axis in radians relative to the FRAME_ROBOT.
 
