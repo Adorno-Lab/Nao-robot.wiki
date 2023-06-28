@@ -41,6 +41,12 @@ Finally, deactivate arm tracking:
 motion_proxy.wbEnableEffectorControl("LArm", False)
 ```
 
+According to the [example script](http://doc.aldebaran.com/2-1/dev/python/examples/motion/whole_body.html#arms) from the Aldebaran documentation, the feasible arms positions are:
+
+* x axis: [0.0, 0.12] meters
+* y axis LArm: [-0.05, 0.10] meters
+* y axis RArm: [-0.10, 0.05] meters
+* z axis: [-0.10, 0.10] meters
 
 #### Head
 
@@ -55,3 +61,9 @@ motion_proxy.wbSetEffectorControl("Head", target)
 
 motion_proxy.wbEnableEffectorControl("Head", False)
 ```
+
+According to the [example script](http://doc.aldebaran.com/2-1/dev/python/examples/motion/whole_body.html#head) from the Aldebaran documentation, the feasible head orientations are:
+
+* x axis: [-20.0, +20.0] degrees
+* y axis: [-75.0, +70.0] degrees
+* z axis: [-30.0, +30.0] degrees
