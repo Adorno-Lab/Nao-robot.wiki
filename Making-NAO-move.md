@@ -5,6 +5,9 @@ posture_proxy = ALProxy("ALRobotPosture", ROBOT_IP, PORT)
 posture_proxy.goToPosture("Stand", 0.5)
 ```
 
+For complete examples, check the scripts listed below:
+* [examples/wbb_cartesian.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian.py) for cartesian control with Whole Body Balancer
+
 ## Cartesian control with Whole Body Balancer
 
 [Whole Body Balancer](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html) is a tool to generate safe and natural motion, taking into account all joints of the robot and not only the ones that are being directly controlled. During the movement, [the next conditions are followed](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html#case-3-safe-cartesian-control):
