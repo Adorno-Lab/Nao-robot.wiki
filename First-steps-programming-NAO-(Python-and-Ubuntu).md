@@ -49,8 +49,7 @@ motion.moveTo(0.5, 0, 0)
 ```
 
 
-
-## Making NAO move and speak at the same time
+## Making NAO walk and speak at the same time
 Every proxy you create has an attribute named `post` that you can use to call long methods in the background. If instead of the `motion.moveTo` command used before, you use
 ```python
 motion.post.moveTo(0.5, 0, 0)
