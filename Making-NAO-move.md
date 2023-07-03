@@ -73,7 +73,7 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 * z axis: [-30.0, +30.0] degrees
 
 ## Cartesian control
-There are four different methods available for cartesian control of the robot. The difference between them is if they are blocking calls or not and if they have pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
+There are four different methods available for cartesian control of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
 |                   |        pose vector       |            HTM            |
 |-------------------:|:------------------------:|:-------------------------:|
 |   **blocking**   | `positionInterpolations()` | `transformInterpolations()` |
