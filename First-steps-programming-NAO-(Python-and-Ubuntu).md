@@ -27,7 +27,7 @@ tts = ALProxy("ALTextToSpeech", <robot ip>, 9559)
 tts.say("Hello, world!")
 ```
 
-## Making NAO move:
+## Making NAO walk:
 The module dedicated to robot motion is the [ALMotion](http://doc.aldebaran.com/2-1/naoqi/motion/almotion.html). First, the robot will not move unless you set the [stiffness](http://doc.aldebaran.com/2-1/glossary.html#term-stiffness)/[hardness](http://doc.aldebaran.com/2-1/glossary.html#term-hardness) of the joints to something that is not 0:
 
 ```python
