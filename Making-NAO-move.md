@@ -71,3 +71,19 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 * x axis: [-20.0, +20.0] degrees
 * y axis: [-75.0, +70.0] degrees
 * z axis: [-30.0, +30.0] degrees
+
+## Cartesian control
+There are four different methods available for cartesian control of the robot. The difference between them is if they are blocking calls or not and if they have pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
+|                   |        pose vector       |            HTM            |
+|-------------------:|:------------------------:|:-------------------------:|
+|   **blocking**   | `positionInterpolations()` | `transformInterpolations()` |
+| **non-blocking** |      `setPositions()`      |      `setTransforms()`      |
+
+The blocking methods provide smoother movements than the non-blocking ones.
+
+### `positionInterpolations()` - blocking, pose vector
+
+The first parameters of the [positionInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::positionInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) method are the effector name ("Head", "LArm", "Torso", etc), the frame (FRAME_ROBOT, FRAME_TORSO, or FRAME_WORLD) and the target vector. You can set more than one target pose (x, y, z, ws, wy, wz) and use a vector to order them. 
+
+
+You can control multiple effectors by using a vector with their names instead of the name of only one.
