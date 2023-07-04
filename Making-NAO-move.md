@@ -101,7 +101,7 @@ orientation x: 8
 orientation y: 16
 orientation z: 32
 ```
-For example, if you want to control only position (x, y, z), the parameter should be `1+2+4=7`; for orientation only, `8+16+32=56`; for position and orientation, `1+2+4+8+16+32=63`. 
+For example, if you want to control only position (x, y, z), the parameter should be `1+2+4=7`; for orientation only, `8+16+32=56`; for position and orientation, `1+2+4+8+16+32=63`. For torso and legs (Torso, LLeg, and RLeg), if a translation or rotation axis is not included in the mask, then there is no movement along or around this axis. However, for head and arms (Head, LArm, and RArm), movement along/around axes not included in the mask can still happen in order to perform the task.
 
 To control the position of the left arm, you could use something like this:
 ```python
@@ -117,7 +117,7 @@ motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, [target1, target
 
 ### `transformInterpolations()` - blocking, HTM
 
-The only difference between the positionInterpolations() and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as a parameter. To control the position of the left arm, the method usage should be something like this:
+The only difference between the positionInterpolations() and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as a parameter. To control the orientation of the head, for example, the method usage should be something like this:
 
 ```python
 target = [r11, r12, r13, x,
@@ -125,5 +125,37 @@ target = [r11, r12, r13, x,
           r31, r32, r33, z,
           0,   0,   0,   1]
 
-motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, target, 7, time)
+motion_proxy.positionInterpolations("Head", motion.FRAME_ROBOT, target, 56, time)
+```
+
+### `setPositions()` - non-blocking, pose vector
+
+The parameters of the [setPositions()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setPositions__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.floatCR.AL::ALValueCR) method are:
+* vector with effector names to be controlled ("Head", "LArm", "Torso", etc)
+* vector of frames (FRAME_TORSO = 0, FRAME_WORLD = 1, FRAME_ROBOT = 2)
+* vector with absolute poses (x, y, z, wx, wy, wz) in meters and radians
+* the fraction of the maximum speed that should be used
+* vector of axis masks to define what you want to control
+
+Since it is a non-blocking call, you might want to use `time.sleep()` to allow some time for the execution of the movement. The method call should be similar to this:
+
+```python
+target = [x, y, z, wx, wy, wz]
+
+motion_proxy.setPositions("LArm", motion.FRAME_ROBOT, target, 0.5, 7)
+time.sleep(1)
+```
+
+### `setTransforms()` - non-blocking, HTM
+
+Finally, [setTransforms()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setTransforms__ssCR.iCR.std::vector:float:CR.floatCR.iCR) is a non-blocking method and receives as parameters the target HTMs and a fraction of the maximum speed to be used.
+
+```python
+target = [r11, r12, r13, x,
+          r21, r22, r23, y,
+          r31, r32, r33, z,
+          0,   0,   0,   1]
+
+motion_proxy.setTransforms("Head", motion.FRAME_ROBOT, target, 0.5, 7)
+time.sleep(1)
 ```
