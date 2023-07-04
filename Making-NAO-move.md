@@ -73,6 +73,8 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 * z axis: [-30.0, +30.0] degrees
 
 ## Cartesian control
+_Note: if the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot._
+
 There are four different methods available for cartesian control of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
 |                   |        pose vector       |            HTM            |
 |-------------------:|:------------------------:|:-------------------------:|
@@ -83,7 +85,32 @@ The blocking methods provide smoother movements than the non-blocking ones.
 
 ### `positionInterpolations()` - blocking, pose vector
 
-The first parameters of the [positionInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::positionInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) method are the effector name ("Head", "LArm", "Torso", etc), the frame (FRAME_ROBOT, FRAME_TORSO, or FRAME_WORLD) and the target vector. You can set more than one target pose (x, y, z, ws, wy, wz) and use a vector to order them. 
+The parameters of the [positionInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::positionInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) method are:
+* vector with effector names to be controlled ("Head", "LArm", "Torso", etc)
+* vector of frames (FRAME_TORSO = 0, FRAME_WORLD = 1, FRAME_ROBOT = 2)
+* vector with absolute poses (x, y, z, wx, wy, wz) in meters and radians
+* vector of axis masks to define what you want to control
+* vector with relative times in seconds corresponding to each point in the chosen path
 
+The [axis mask](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#axis-masks) is an integer parameter stating what you want to control. When controlling the robot's arms, for example, there is not enough degrees of freedom to enable position and orientation control, so you will need to choose what will be controlled. The axis mask is calculated as the sum of number associated to each one of the position and orientation axes:
+```
+position x: 1
+position y: 2
+position z: 4
+orientation x: 8
+orientation y: 16
+orientation z: 32
+```
+For example, if you want to control only position (x, y, z), the parameter should be `1+2+4=7`; for orientation only, `8+16+32=56`; for position and orientation, `1+2+4+8+16+32=63`. 
 
-You can control multiple effectors by using a vector with their names instead of the name of only one.
+To control the position of the left arm, you could use something like the following script
+```python
+import motion
+from naoqi import ALProxy
+
+target1 = [x1, y1, z1, wx1, wy1, wz1]
+target2 = [x2, y2, z2, wx2, wy2, wz2]
+
+motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
+motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, [target1, target2], 7, [2, 4])
+```
