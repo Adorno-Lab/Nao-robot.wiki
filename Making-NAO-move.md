@@ -75,7 +75,7 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 ## Cartesian control
 _Note: if the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot._
 
-There are four different methods available for cartesian control of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
+There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
 |                   |        pose vector       |            HTM            |
 |-------------------:|:------------------------:|:-------------------------:|
 |   **blocking**   | `positionInterpolations()` | `transformInterpolations()` |
@@ -103,7 +103,7 @@ orientation z: 32
 ```
 For example, if you want to control only position (x, y, z), the parameter should be `1+2+4=7`; for orientation only, `8+16+32=56`; for position and orientation, `1+2+4+8+16+32=63`. 
 
-To control the position of the left arm, you could use something like the following script
+To control the position of the left arm, you could use something like this:
 ```python
 import motion
 from naoqi import ALProxy
@@ -112,5 +112,18 @@ target1 = [x1, y1, z1, wx1, wy1, wz1]
 target2 = [x2, y2, z2, wx2, wy2, wz2]
 
 motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
-motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, [target1, target2], 7, [2, 4])
+motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, [target1, target2], 7, [time1, time2])
+```
+
+### `transformInterpolations()` - blocking, HTM
+
+The only difference between the positionInterpolations() and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as a parameter. To control the position of the left arm, the method usage should be something like this:
+
+```python
+target = [r11, r12, r13, x,
+          r21, r22, r23, y,
+          r31, r32, r33, z,
+          0,   0,   0,   1]
+
+motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, target, 7, time)
 ```
