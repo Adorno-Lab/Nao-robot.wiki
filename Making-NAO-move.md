@@ -92,14 +92,14 @@ The parameters of the [positionInterpolations()](http://doc.aldebaran.com/2-1/na
 * vector of axis masks to define what you want to control
 * vector with relative times in seconds corresponding to each point in the chosen path
 
-The [axis mask](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#axis-masks) is an integer parameter stating what you want to control. When controlling the robot's arms, for example, there is not enough degrees of freedom to enable position and orientation control, so you will need to choose what will be controlled. The axis mask is calculated as the sum of number associated to each one of the position and orientation axes:
+The [axis mask](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#axis-masks) is an integer parameter stating what you want to control. When controlling the robot's arms, for example, there are not enough degrees of freedom to enable position and orientation control, so you will need to choose what will be controlled. The axis mask is calculated as the sum of numbers associated to each one of the translation and rotation axes:
 ```
-position x: 1
-position y: 2
-position z: 4
-orientation x: 8
-orientation y: 16
-orientation z: 32
+translation x: 1
+translation y: 2
+translation z: 4
+rotation x: 8
+rotation y: 16
+rotation z: 32
 ```
 For example, if you want to control only position (x, y, z), the parameter should be `1+2+4=7`; for orientation only, `8+16+32=56`; for position and orientation, `1+2+4+8+16+32=63`. For torso and legs (Torso, LLeg, and RLeg), if a translation or rotation axis is not included in the mask, then there is no movement along or around this axis. However, for head and arms (Head, LArm, and RArm), movement along/around axes not included in the mask can still happen in order to perform the task.
 
@@ -115,9 +115,24 @@ motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
 motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, [target1, target2], 7, [time1, time2])
 ```
 
+You can also control multiple points using a single call of the method. For example, to control left arm and head, you could use:
+
+```python
+
+target_arm1 = [x1, y1, z1, wx1, wy1, wz1]
+target_arm2 = [x2, y2, z2, wx2, wy2, wz2]
+target_arm = [target_arm1, target_arm2]
+
+target_head1 = [x3, y3, z3, wx3, wy3, wz3]
+target_head2 = [x4, y4, z4, wx4, wy4, wz4]
+target_head = [target_head1, target_head2]
+
+motion_proxy.positionInterpolations(["LArm", "Head"],motion.FRAME_ROBOT, [target_arm, target_head], [7, 56], [[3, 6], [3, 6]])
+```
+
 ### `transformInterpolations()` - blocking, HTM
 
-The only difference between the positionInterpolations() and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as a parameter. To control the orientation of the head, for example, the method usage should be something like this:
+The only difference between the positionInterpolations() and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as parameter. To control the orientation of the head, for example, the method usage should be something like this:
 
 ```python
 target = [r11, r12, r13, x,
