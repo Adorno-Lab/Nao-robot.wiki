@@ -1,3 +1,5 @@
+_Tip: if this is your first time controlling NAO, follow this tutorial in the order it is presented, instead of jumping directly to the section you think it is the right one for you. It will be easier to follow and to understand the methods and the example scripts._
+
 There are a few options to control NAO's movements. First, you can send the robot to one of the [predefined postures](http://doc.aldebaran.com/2-1/family/robots/postures_robot.html) using the [ALRobotPosture](http://doc.aldebaran.com/2-1/naoqi/motion/alrobotposture.html#alrobotposture) module:
 
 ```python
