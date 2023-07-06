@@ -102,7 +102,7 @@ There are four different methods available for [cartesian control](http://doc.al
 |   **blocking**   | `positionInterpolations()` | `transformInterpolations()` |
 | **non-blocking** |      `setPositions()`      |      `setTransforms()`      |
 
-The blocking methods provide smoother movements and you can control more than one effector with a single call of the method, which is not possible with `setPositions()` and `setTranforms()`. The blocking methods accept the attribute `post`, which makes them be executed in the background so you will be able to call another method simultaneously (check an example of using the `post` attribute [here](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu))). Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
+The blocking methods provide smoother movements and you can control more than one effector with a single call of the method, which is not possible with `setPositions()` and `setTranforms()`. The blocking methods accept the attribute `post`, which makes them be executed in the background so you will be able to call another method simultaneously (check an example of using the `post` attribute [here](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)#making-nao-walk-and-speak-at-the-same-time). Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
 
 ### `positionInterpolations()` - blocking, pose vector
 
