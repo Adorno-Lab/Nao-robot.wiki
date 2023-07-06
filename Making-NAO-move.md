@@ -5,6 +5,12 @@ posture_proxy = ALProxy("ALRobotPosture", ROBOT_IP, PORT)
 posture_proxy.goToPosture("Stand", 0.5)
 ```
 
+With cartesian control, you can control the robot's effectors. An [_effector_](http://doc.aldebaran.com/2-1/glossary.html#term-effector) in the Aldebaran Documentation is a predefined 3D point in the robot and it's generally the end of a [_chain_](http://doc.aldebaran.com/2-1/glossary.html#term-chain). You can find more information about effectors and chains [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). The effectors available in NAO H25 are for controlling
+* head ("Head"),
+* left and right arms ("LArm", "RArm"),
+* left and right legs ("LLeg", "RLeg"), and
+* torso ("Torso").
+
 For complete examples, check the scripts listed below:
 * [examples/wbb_cartesian.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian.py) for cartesian control with Whole Body Balancer
 * [examples/cartesian.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/cartesian.py) for cartesian control
@@ -17,8 +23,6 @@ For complete examples, check the scripts listed below:
 * Redundancy (reach the target by keeping the pose as similar as possible to the init pose).
 
 You can use the method [wbEnableEffectorControl](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody-api.html#ALMotionProxy::wbEnableEffectorControl__ssCR.bCR) to control head orientation and arms positions. If the desired position/orientation is unfeasible, the target is updated to the nearest possible. Other points can not be controlled using this method.
-
-An [_Effector_](http://doc.aldebaran.com/2-1/glossary.html#term-effector) in the Aldebaran Documentation is a predefined 3D point in the robot and it's generally the end of a [_chain_](http://doc.aldebaran.com/2-1/glossary.html#term-chain). You can find more information about effectors and chains [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain).
 
 ### Left and right arms
 
