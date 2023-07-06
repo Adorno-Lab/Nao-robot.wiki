@@ -5,11 +5,25 @@ posture_proxy = ALProxy("ALRobotPosture", ROBOT_IP, PORT)
 posture_proxy.goToPosture("Stand", 0.5)
 ```
 
-With cartesian control, you can control the robot's effectors. An [_effector_](http://doc.aldebaran.com/2-1/glossary.html#term-effector) in the Aldebaran Documentation is a predefined 3D point in the robot and it's generally the end of a [_chain_](http://doc.aldebaran.com/2-1/glossary.html#term-chain). You can find more information about effectors and chains [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). The effectors available in NAO H25 are for controlling
+With **cartesian control**, you can control the robot's effectors. An [_effector_](http://doc.aldebaran.com/2-1/glossary.html#term-effector) in the Aldebaran Documentation is a predefined 3D point in the robot and it's generally the end of a [_chain_](http://doc.aldebaran.com/2-1/glossary.html#term-chain). You can find more information about effectors and chains [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). The effectors available in NAO H25 are for controlling
 * head ("Head"),
 * left and right arms ("LArm", "RArm"),
 * left and right legs ("LLeg", "RLeg"), and
 * torso ("Torso").
+
+With **joint control**, you control directly the poses of the robot's joints or a chain of joints. To get the list of available joints in the robot, you can use the [getBodyNames()](http://doc.aldebaran.com/2-1/naoqi/motion/tools-general-api.html#ALMotionProxy::getBodyNames__ssCR) method. For NAO H25 they are listed in the following table
+
+| Chains |       Joints      |
+|:------|:-----------------|
+|  Head  | HeadYaw<br>HeadPitch |
+|  LArm / RArm | (L/R)ShoulderPitch<br>(L/R)ShoulderRoll<br>(L/R)ElbowYaw<br>(L/R)ElbowRoll<br>(L/R)WristYaw |
+|  LLeg / RLeg | (L/R)HipYawPitch<br>(L/R)HipRoll<br>(L/R)HipPitch<br>(L/R)KneePitch<br>(L/R)AnklePitch<br>(L/R)AnkleRoll |
+
+The convention used for Row Pitch Yaw is the XYZ, as shown below
+
+<p align="center"> <img width="214" alt="Screenshot 2023-06-08 at 11 15 27" src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/b08b2b04-c5f0-4e6b-8d5a-3c933da6e679"> </p>
+
+You can find more information about the robot joints, including their range of movement, [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html). 
 
 For complete examples, check the scripts listed below:
 * [examples/wbb_cartesian.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian.py) for cartesian control with Whole Body Balancer
@@ -22,11 +36,11 @@ For complete examples, check the scripts listed below:
 * Keep balance,
 * Redundancy (reach the target by keeping the pose as similar as possible to the init pose).
 
-You can use the method [wbEnableEffectorControl](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody-api.html#ALMotionProxy::wbEnableEffectorControl__ssCR.bCR) to control head orientation and arms positions. If the desired position/orientation is unfeasible, the target is updated to the nearest possible. Other points can not be controlled using this method.
+You can use the method [wbEnableEffectorControl()](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody-api.html#ALMotionProxy::wbEnableEffectorControl__ssCR.bCR) to control head orientation and arms positions. Other points can not be controlled using this method. If the desired position/orientation is unfeasible, the target is updated to the nearest possible.
 
 ### Left and right arms
 
-First, activate arm tracking using its name ("LArm" or "RArm"). The method `wbEnableEffectorControl` implicitly activates the Whole Body Balancer.
+First, activate arm tracking using its name ("LArm" or "RArm"). The method `wbEnableEffectorControl()` implicitly activates the Whole Body Balancer.
 
 ```python
 motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
@@ -35,7 +49,7 @@ motion_proxy.wbEnableEffectorControl("LArm", True)
 
 The points related to "LArm" and "RArm" are inside the respective hand. To set the target position of the arm, the parameters are the x, y, and z axis absolute coordinates in meters relative to the [FRAME_ROBOT](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#frames). 
 
-The method `wbSetEffectorControl` is non blocking, so you might want to use `time.sleep()` to allow the arm to arrive at the target position. The recommended minimum period between two successive commands is 0.2 seconds.
+The method `wbSetEffectorControl()` is non blocking, so you might want to use `time.sleep()` to allow the arm to arrive at the target position. The recommended minimum period between two successive commands is 0.2 seconds.
 
 
 ```python
@@ -136,7 +150,7 @@ motion_proxy.positionInterpolations(["LArm", "Head"],motion.FRAME_ROBOT, [target
 
 ### `transformInterpolations()` - blocking, HTM
 
-The only difference between the positionInterpolations() and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as parameter. To control the orientation of the head, for example, the method usage should be something like this:
+The only difference between the `positionInterpolations()` and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as parameter. To control the orientation of the head, for example, the method usage should be something like this:
 
 ```python
 target = [r11, r12, r13, x,
