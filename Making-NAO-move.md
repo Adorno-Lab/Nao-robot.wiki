@@ -19,7 +19,7 @@ With **joint control**, you control directly the poses of the robot's joints or 
 |  LArm / RArm | (L/R)ShoulderPitch<br>(L/R)ShoulderRoll<br>(L/R)ElbowYaw<br>(L/R)ElbowRoll<br>(L/R)WristYaw |
 |  LLeg / RLeg | (L/R)HipYawPitch<br>(L/R)HipRoll<br>(L/R)HipPitch<br>(L/R)KneePitch<br>(L/R)AnklePitch<br>(L/R)AnkleRoll |
 
-The convention used for Row Pitch Yaw is the XYZ, as shown below
+The convention used for Roll Pitch Yaw is the XYZ, as shown below
 
 <p align="center"> <img width="214" alt="Screenshot 2023-06-08 at 11 15 27" src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/b08b2b04-c5f0-4e6b-8d5a-3c933da6e679"> </p>
 
