@@ -26,8 +26,9 @@ The convention used for Roll Pitch Yaw is the XYZ, as shown below
 You can find more information about the robot joints, including their range of movement, [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html). 
 
 For complete examples, check the scripts listed below:
-* [examples/wbb_cartesian_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian.py) for cartesian control with Whole Body Balancer
-* [examples/cartesian_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/cartesian.py) for cartesian control
+* [examples/wbb_cartesian_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian_control.py) for cartesian control with Whole Body Balancer
+* [examples/cartesian_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/cartesian_control.py) for cartesian control
+* [examples/joint_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/joint_control.py) for joint control
 
 ## Cartesian control with Whole Body Balancer
 
@@ -194,3 +195,52 @@ target = [r11, r12, r13, x,
 motion_proxy.setTransforms("Head", motion.FRAME_ROBOT, target, 0.5, 7)
 time.sleep(1)
 ```
+
+## Joint control
+There are also four methods to control the robot joints (or chains/groups of joints). Their characteristics are listed in the table below
+
+|||
+|--------------------------------:|------------------------------------------------------------------------------------------------------|
+|          `angleInterpolation()` | blocking<br>vector of relative times for the path points as parameter<br>absolute or relative angles |
+| `angleInterpolationWithSpeed()` | blocking<br>fraction of maximum speed as parameter                                                   |
+|                   `setAngles()` | non-blocking<br>fraction of maximum speed as parameter                                               |
+|                `changeAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>relative angles                            |
+|||
+
+### `angleInterpolation()`
+To control a single joint, the HeadYaw for example, you can define a vector with target absolute angles and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each one:
+
+```python
+target = [theta1, theta2]
+motion_proxy.angleInterpolation("HeadYaw", target, [1, 2], True)
+```
+
+You can control a chain or a group of joints together in a single method call. For example, to control all the six joints of the left arm, you could use:
+
+```python
+target_j1 = [thetaj11, thetaj12]
+target_j2 = [thetaj21, thetaj22]
+target_j3 = [thetaj31, thetaj32]
+target_j4 = [thetaj41, thetaj42]
+target_j5 = [thetaj51, thetaj52]
+target_j6 = [thetaj61, thetaj62]
+target = [target_j1, target_j2, target_j3, target_j4, target_j5, target_j6]
+
+joints_names = ["LShouldePitch", "LShoulderRoll", "LElbowYaw", "LElbowRoll", "LWristYaw"]
+relative_times = [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]]
+
+motion_proxy.angleInterpolation(joints_names, target, relative_times, True)
+```
+
+### `angleInterpolationWithSpeed()`
+
+The [angleInterpolationWithSpeed()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolationWithSpeed__AL::ALValueCR.AL::ALValueCR.floatCR) method receives the fraction of the maximum speed to be used instead of the relative times of each the joint target angle. You can control multiple joints with one single method call, but it accepts only one target angle for each joint per call. However, since it is a blocking method, two commands are executed consecutively, with the second starting only when the first one is finished. The method's usage should be something like this:
+
+```python
+targets = [theta1, theta2]
+
+for target in targets:
+    motion_proxy.angleInterpolationWithSpeed("HeadYaw", target, 0.1)
+```
+
+If you want to control a chain, you can use its name instead of creating a vector with the names of each joint. For example, you can use `"LArm"` instead of `["LShouldePitch", "LShoulderRoll", "LElbowYaw", "LElbowRoll", "LWristYaw"]`, but set the desired angles for each joint in the same method call:
