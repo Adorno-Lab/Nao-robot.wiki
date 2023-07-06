@@ -145,7 +145,7 @@ target_head1 = [x3, y3, z3, wx3, wy3, wz3]
 target_head2 = [x4, y4, z4, wx4, wy4, wz4]
 target_head = [target_head1, target_head2]
 
-motion_proxy.positionInterpolations(["LArm", "Head"],motion.FRAME_ROBOT, [target_arm, target_head], [7, 56], [[3, 6], [3, 6]])
+motion_proxy.positionInterpolations(["LArm", "Head"], motion.FRAME_ROBOT, [target_arm, target_head], [7, 56], [[3, 6], [3, 6]])
 ```
 
 ### `transformInterpolations()` - blocking, HTM
@@ -160,6 +160,7 @@ target = [r11, r12, r13, x,
 
 motion_proxy.positionInterpolations("Head", motion.FRAME_ROBOT, target, 56, time)
 ```
+With `transformInterpolations()` you can also send a list of target HTMs and control multiple effectors with a single method call.
 
 ### `setPositions()` - non-blocking, pose vector
 
@@ -178,10 +179,11 @@ target = [x, y, z, wx, wy, wz]
 motion_proxy.setPositions("LArm", motion.FRAME_ROBOT, target, 0.5, 7)
 time.sleep(1)
 ```
+You can pass one target pose vector or a list of them to the method, but since it is a non-blocking one, you can not control multiple effectors with a single method call, which means you would need to call `setPositions()` again if you want to control not only the left arm, but the head too, for example.
 
 ### `setTransforms()` - non-blocking, HTM
 
-Finally, [setTransforms()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setTransforms__ssCR.iCR.std::vector:float:CR.floatCR.iCR) is a non-blocking method and receives as parameters the target HTMs and a fraction of the maximum speed to be used.
+Finally, [setTransforms()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setTransforms__ssCR.iCR.std::vector:float:CR.floatCR.iCR) is a non-blocking method and receives as parameters a single effector to control, one or a list of target HTMs and a fraction of the maximum speed to be used.
 
 ```python
 target = [r11, r12, r13, x,
