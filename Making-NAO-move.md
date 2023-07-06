@@ -26,8 +26,8 @@ The convention used for Row Pitch Yaw is the XYZ, as shown below
 You can find more information about the robot joints, including their range of movement, [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html). 
 
 For complete examples, check the scripts listed below:
-* [examples/wbb_cartesian.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian.py) for cartesian control with Whole Body Balancer
-* [examples/cartesian.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/cartesian.py) for cartesian control
+* [examples/wbb_cartesian_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/wbb_cartesian.py) for cartesian control with Whole Body Balancer
+* [examples/cartesian_control.py](https://github.com/Adorno-Lab/Nao-robot/blob/main/examples/cartesian.py) for cartesian control
 
 ## Cartesian control with Whole Body Balancer
 
