@@ -243,4 +243,13 @@ for target in targets:
     motion_proxy.angleInterpolationWithSpeed("HeadYaw", target, 0.1)
 ```
 
-If you want to control a chain, you can use its name instead of creating a vector with the names of each joint. For example, you can use `"LArm"` instead of `["LShouldePitch", "LShoulderRoll", "LElbowYaw", "LElbowRoll", "LWristYaw"]`, but set the desired angles for each joint in the same method call:
+### `setAngles()`
+As a non-blocking method, [setAngles()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::setAngles__AL::ALValueCR.AL::ALValueCR.floatCR) receives only one target angle per joint in each call, so you might need to use `time.sleep()` to wait for the movement to finish.
+
+```python
+target = theta1
+
+motion_proxy.setAngles("HeadYaw", target, 0.1)
+```
+
+
