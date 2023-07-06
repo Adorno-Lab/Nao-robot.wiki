@@ -99,7 +99,7 @@ There are four different methods available for [cartesian control](http://doc.al
 |   **blocking**   | `positionInterpolations()` | `transformInterpolations()` |
 | **non-blocking** |      `setPositions()`      |      `setTransforms()`      |
 
-The blocking methods provide smoother movements than the non-blocking ones.
+The blocking methods provide smoother movements than the non-blocking ones. Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
 
 ### `positionInterpolations()` - blocking, pose vector
 
