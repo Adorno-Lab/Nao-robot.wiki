@@ -41,7 +41,7 @@ motion.moveInit()
 ```
 Finally, use the method `moveTo(x, y, theta)` to make the robot walk. This will make the robot move to the given pose in the ground plane, relative to the robot frame. The parameters are the distance along the X axis (meters), the distance along the Y axis (meters), and the rotation around the Z axis (radians), respectively.
 
-<p align="center"> <img width="314" alt="Screenshot 2023-06-08 at 11 15 27" src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/4c8fe52d-9167-41c2-95c3-be0f5d7dc852"> </p>
+<p align="center"> <img width="314" alt="Screenshot 2023-06-08 at 11 15 27" src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/0b64946a-632a-423b-a177-d0205c685b47"> </p>
 
 This method is a [blocking call](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#blocking-and-non-blocking-calls), which means that the next instruction will be executed only after the walk task is finished. With the following command, the robot should move 0.5m forward:
 ```python
