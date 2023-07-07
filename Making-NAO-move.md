@@ -235,7 +235,7 @@ motion_proxy.angleInterpolation("LArm", target, relative_times, True)
 
 ### `angleInterpolationWithSpeed()`
 
-The [angleInterpolationWithSpeed()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolationWithSpeed__AL::ALValueCR.AL::ALValueCR.floatCR) method receives the fraction of the maximum speed to be used instead of the relative times of each the joint target angle. You can control multiple joints with one single method call, but it accepts only one target angle for each joint per call. However, since it is a blocking method, two commands are executed consecutively, with the second starting only when the first one is finished. The method's usage should be something like this:
+The [angleInterpolationWithSpeed()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolationWithSpeed__AL::ALValueCR.AL::ALValueCR.floatCR) method receives the fraction of the maximum speed to be used instead of the relative times of each joint's target angle. You can control multiple joints with one single method call, but the method accepts only one target angle for each joint per call. However, since it is a blocking method, two commands are executed consecutively, with the second starting only when the first one is finished. The method's usage should be something like this:
 
 ```python
 targets = [theta1, theta2]
