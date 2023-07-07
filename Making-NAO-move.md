@@ -199,7 +199,7 @@ time.sleep(1)
 ```
 
 ## Joint control
-There are also four methods to control the robot joints (or chains/groups of joints). Their characteristics are listed in the table below
+There are also four methods to control the robot joints (or chains/groups of joints). They are listed in the table below
 
 |||
 |--------------------------------:|------------------------------------------------------------------------------------------------------|
@@ -217,7 +217,7 @@ target = [theta1, theta2]
 motion_proxy.angleInterpolation("HeadYaw", target, [1, 2], True)
 ```
 
-You can control a chain or a group of joints together in a single method call. For example, to control all the six joints of the left arm, you could use:
+You can control a chain or a group of joints together in a single method call. The joints names parameter can be the chain name or the list of joints names. For example, to control all six joints of the left arm, you could use:
 
 ```python
 target_j1 = [thetaj11, thetaj12]
@@ -228,10 +228,9 @@ target_j5 = [thetaj51, thetaj52]
 target_j6 = [thetaj61, thetaj62]
 target = [target_j1, target_j2, target_j3, target_j4, target_j5, target_j6]
 
-joints_names = ["LShouldePitch", "LShoulderRoll", "LElbowYaw", "LElbowRoll", "LWristYaw"]
 relative_times = [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]]
 
-motion_proxy.angleInterpolation(joints_names, target, relative_times, True)
+motion_proxy.angleInterpolation("LArm", target, relative_times, True)
 ```
 
 ### `angleInterpolationWithSpeed()`
@@ -246,7 +245,7 @@ for target in targets:
 ```
 
 ### `setAngles()`
-As a non-blocking method, [setAngles()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::setAngles__AL::ALValueCR.AL::ALValueCR.floatCR) receives only one target angle per joint in each call, so you might need to use `time.sleep()` to wait for the movement to finish.
+As a non-blocking method, [setAngles()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::setAngles__AL::ALValueCR.AL::ALValueCR.floatCR) receives only one target angle per joint in each call, so you might need to use `time.sleep()` to wait for the movement to finish. It should be similar to this:
 
 ```python
 target = theta1
