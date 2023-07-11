@@ -2,7 +2,11 @@ _Welcome to the NAO robot wiki page!_
 
 Here you will find some tutorials to learn how to work with it. If this is your first time programming NAO, check the [first steps tutorial](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)), using Ubuntu and Python.
 
-***
+### Available tutorials
+* [Making NAO move](https://github.com/Adorno-Lab/Nao-robot/wiki/Making-NAO-move): how to make the robot execute body movements. It covers NAO's predefined postures, the Whole Body Balancer tool, and cartesian and joint control.
+
+
+---
 
 #### Some useful links from the Aldebaran documentation:
 
