@@ -1,6 +1,6 @@
 _Welcome to the NAO robot wiki!_
 
-Here you will find some tutorials to learn how to work with it. All tutorials here are based in the [Aldebaran documentation](http://doc.aldebaran.com/2-1/home_nao.html). You can find our own example scripts [here](https://github.com/Adorno-Lab/Nao-robot/tree/main/examples).
+Here you will find some tutorials to learn how to work with it. All tutorials here are based on the [Aldebaran documentation](http://doc.aldebaran.com/2-1/home_nao.html). You can find our own example scripts [here](https://github.com/Adorno-Lab/Nao-robot/tree/main/examples).
 
 ### Available tutorials
 * [First steps programming NAO (Python and Ubuntu)](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)): a good start point if this is your first time programming NAO.
