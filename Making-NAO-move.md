@@ -96,15 +96,19 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 ## Cartesian control
 _Note: if the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot._
 
-There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) as parameters. The following table summarizes the options:
-|                   |        pose vector       |            HTM            |
-|-------------------:|:------------------------:|:-------------------------:|
-|   **blocking**   | `positionInterpolations()` | `transformInterpolations()` |
-| **non-blocking** |      `setPositions()`      |      `setTransforms()`      |
+There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) and relative times or maximum speed fraction as parameters. The following table summarizes the options:
 
-The blocking methods provide smoother movements and you can control more than one effector with a single call of the method, which is not possible with `setPositions()` and `setTranforms()`. The blocking methods accept the attribute `post`, which makes them be executed in the background so you will be able to call another method simultaneously (check an example of using the `post` attribute [here](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)#making-nao-walk-and-speak-at-the-same-time). Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
+|||
+|--------------------------------:|---------------------------------------------------------------------|
+|  `positionInterpolations()` | blocking<br>pose vector<br>vector of relative times for the path points |
+| `transformInterpolations()` | blocking<br>HTM<br>vector of relative times for the path points         |
+|            `setPositions()` | non-blocking<br>pose vector<br>fraction of maximum speed                |
+|           `setTransforms()` | non-blocking<br>HTM<br>fraction of maximum speed                        |
+|||
 
-### `positionInterpolations()` - blocking, pose vector
+The blocking methods provide smoother movements and you can control more than one effector with a single call of the method, which is not possible with `setPositions()` and `setTranforms()`. The blocking methods accept the attribute `post`, which makes them be executed in the background so you will be able to call another method simultaneously (check an example of using the `post` attribute [here](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)#making-nao-walk-and-speak-at-the-same-time)). Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
+
+### `positionInterpolations()`
 
 The parameters of the [positionInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::positionInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) method are:
 * vector with effector names to be controlled ("Head", "LArm", "Torso", etc)
@@ -151,7 +155,7 @@ target_head = [target_head1, target_head2]
 motion_proxy.positionInterpolations(["LArm", "Head"], motion.FRAME_ROBOT, [target_arm, target_head], [7, 56], [[3, 6], [3, 6]])
 ```
 
-### `transformInterpolations()` - blocking, HTM
+### `transformInterpolations()`
 
 The only difference between the `positionInterpolations()` and the [transformInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::transformInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) methods is that the last one receives a HTM instead of a pose vector as parameter. To control the orientation of the head, for example, the method usage should be something like this:
 
@@ -165,7 +169,7 @@ motion_proxy.positionInterpolations("Head", motion.FRAME_ROBOT, target, 56, time
 ```
 With `transformInterpolations()` you can also send a list of target HTMs and control multiple effectors with a single method call.
 
-### `setPositions()` - non-blocking, pose vector
+### `setPositions()`
 
 The parameters of the [setPositions()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setPositions__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.floatCR.AL::ALValueCR) method are:
 * vector with effector names to be controlled ("Head", "LArm", "Torso", etc)
@@ -184,7 +188,7 @@ time.sleep(1)
 ```
 You can pass one target pose vector or a list of them to the method, but since it is a non-blocking one, you can not control multiple effectors with a single method call, which means you would need to call `setPositions()` again if you want to control not only the left arm, but the head too, for example.
 
-### `setTransforms()` - non-blocking, HTM
+### `setTransforms()`
 
 Finally, [setTransforms()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setTransforms__ssCR.iCR.std::vector:float:CR.floatCR.iCR) is a non-blocking method and receives as parameters a single effector to control, one or a list of target HTMs and a fraction of the maximum speed to be used.
 
@@ -204,13 +208,13 @@ There are also four methods to control the robot joints (or chains/groups of joi
 |||
 |--------------------------------:|------------------------------------------------------------------------------------------------------|
 |          `angleInterpolation()` | blocking<br>vector of relative times for the path points as parameter<br>absolute or relative angles |
-| `angleInterpolationWithSpeed()` | blocking<br>fraction of maximum speed as parameter                                                   |
-|                   `setAngles()` | non-blocking<br>fraction of maximum speed as parameter                                               |
+| `angleInterpolationWithSpeed()` | blocking<br>fraction of maximum speed as parameter<br>absolute angles                                |
+|                   `setAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>absolute angles                            |
 |                `changeAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>relative angles                            |
 |||
 
 ### `angleInterpolation()`
-To control a single joint, the HeadYaw for example, you can define a vector with target absolute angles and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each one:
+To control a single joint, the HeadYaw for example, you can define a vector with target absolute or relative angles and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each one. The last parameter specifies if the angles are absolute (True) or not (False):
 
 ```python
 target = [theta1, theta2]
