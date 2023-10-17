@@ -1,4 +1,4 @@
-_Tip: if this is your first time controlling NAO, follow this tutorial in the order it is presented, instead of jumping directly to the section you think it is the right one for you. It will be easier to follow and to understand the methods and the example scripts._
+> :bulb: TIP: if this is your first time controlling NAO, follow this tutorial in the order it is presented, instead of jumping directly to the section you think it is the right one for you. It will be easier to follow and to understand the methods and the example scripts.
 
 There are a few options to control NAO's movements. First, you can send the robot to one of the [predefined postures](http://doc.aldebaran.com/2-1/family/robots/postures_robot.html) using the [ALRobotPosture](http://doc.aldebaran.com/2-1/naoqi/motion/alrobotposture.html#alrobotposture) module:
 
@@ -50,7 +50,7 @@ motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
 motion_proxy.wbEnableEffectorControl("LArm", True)
 ```
 
-The points related to "LArm" and "RArm" are inside the respective hand. To set the target position of the arm, the parameters are the x, y, and z axis absolute coordinates in meters relative to the [FRAME_ROBOT](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#frames). 
+The points related to "LArm" and "RArm" are inside the respective hand. To set the target position of the arm, the parameters are the x, y, and z-axis absolute coordinates in meters relative to the [FRAME_ROBOT](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#frames). 
 
 The method `wbSetEffectorControl()` is non blocking, so you might want to use `time.sleep()` to allow the arm to arrive at the target position. The recommended minimum period between two successive commands is 0.2 seconds.
 
@@ -58,6 +58,7 @@ The method `wbSetEffectorControl()` is non blocking, so you might want to use `t
 ```python
 target = [x, y, z]
 motion_proxy.wbSetEffectorControl("LArm", target)
+time.sleep(1)
 ```
 
 Finally, deactivate arm tracking:
@@ -68,14 +69,14 @@ motion_proxy.wbEnableEffectorControl("LArm", False)
 
 According to the [example script](http://doc.aldebaran.com/2-1/dev/python/examples/motion/whole_body.html#arms) from the Aldebaran documentation, the feasible arms positions are:
 
-* x axis: [0.0, 0.12] meters
-* y axis LArm: [-0.05, 0.10] meters
-* y axis RArm: [-0.10, 0.05] meters
-* z axis: [-0.10, 0.10] meters
+* x-axis: [0.0, 0.12] meters
+* y-axis LArm: [-0.05, 0.10] meters
+* y-axis RArm: [-0.10, 0.05] meters
+* z-axis: [-0.10, 0.10] meters
 
 ### Head
 
-The steps are as the ones used to control an arm, but for the head we control its orientation. The effector is called "Head" and the point associated to it is at the neck joint. The target is the rotation around x, y, and z axis in radians relative to the FRAME_ROBOT.
+The steps are as the ones used to control an arm, but for the head we control its orientation. The effector is called "Head" and the point associated to it is at the neck joint. The target is the rotation around x, y, and z-axis in radians relative to FRAME_ROBOT.
 
 ```python
 motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
@@ -83,18 +84,19 @@ motion_proxy.wbEnableEffectorControl("Head", True)
 
 target = [wx, wy, wz]
 motion_proxy.wbSetEffectorControl("Head", target)
+time.sleep(1)
 
 motion_proxy.wbEnableEffectorControl("Head", False)
 ```
 
 According to the [example script](http://doc.aldebaran.com/2-1/dev/python/examples/motion/whole_body.html#head) from the Aldebaran documentation, the feasible head orientations are:
 
-* x axis: [-20.0, +20.0] degrees
-* y axis: [-75.0, +70.0] degrees
-* z axis: [-30.0, +30.0] degrees
+* x-axis: [-20.0, +20.0] degrees
+* y-axis: [-75.0, +70.0] degrees
+* z-axis: [-30.0, +30.0] degrees
 
 ## Cartesian control
-_Note: if the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot._
+> :warning: WARNING: if the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot.
 
 There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) and relative times or maximum speed fraction as parameters. The following table summarizes the options:
 
@@ -111,10 +113,10 @@ The blocking methods provide smoother movements and you can control more than on
 ### `positionInterpolations()`
 
 The parameters of the [positionInterpolations()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::positionInterpolations__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.AL::ALValueCR) method are:
-* vector with effector names to be controlled ("Head", "LArm", "Torso", etc)
+* vector with effector names to be controlled ("Head", "LArm", "Torso", etc.)
 * vector of frames (FRAME_TORSO = 0, FRAME_WORLD = 1, FRAME_ROBOT = 2)
 * vector with absolute poses (x, y, z, wx, wy, wz) in meters and radians
-* vector of axis masks to define what you want to control
+* vector of axis masks to determine what you want to control
 * vector with relative times in seconds corresponding to each point in the chosen path
 
 The [axis mask](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#axis-masks) is an integer parameter stating what you want to control. When controlling the robot's arms, for example, there are not enough degrees of freedom to enable position and orientation control, so you will need to choose what will be controlled. The axis mask is calculated as the sum of numbers associated to each one of the translation and rotation axes:
@@ -130,14 +132,13 @@ For example, if you want to control only position (x, y, z), the parameter shoul
 
 To control the position of the left arm, you could use something like this:
 ```python
-import motion
-from naoqi import ALProxy
-
 target1 = [x1, y1, z1, wx1, wy1, wz1]
 target2 = [x2, y2, z2, wx2, wy2, wz2]
 
+FRAME_ROBOT = 2
+
 motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
-motion_proxy.positionInterpolations("LArm", motion.FRAME_ROBOT, [target1, target2], 7, [time1, time2])
+motion_proxy.positionInterpolations("LArm", FRAME_ROBOT, [target1, target2], 7, [time1, time2])
 ```
 
 You can also control multiple points using a single call of the method. For example, to control left arm and head, you could use:
@@ -152,7 +153,7 @@ target_head1 = [x3, y3, z3, wx3, wy3, wz3]
 target_head2 = [x4, y4, z4, wx4, wy4, wz4]
 target_head = [target_head1, target_head2]
 
-motion_proxy.positionInterpolations(["LArm", "Head"], motion.FRAME_ROBOT, [target_arm, target_head], [7, 56], [[3, 6], [3, 6]])
+motion_proxy.positionInterpolations(["LArm", "Head"], FRAME_ROBOT, [target_arm, target_head], [7, 56], [[3, 6], [3, 6]])
 ```
 
 ### `transformInterpolations()`
@@ -165,25 +166,25 @@ target = [r11, r12, r13, x,
           r31, r32, r33, z,
           0,   0,   0,   1]
 
-motion_proxy.positionInterpolations("Head", motion.FRAME_ROBOT, target, 56, time)
+motion_proxy.positionInterpolations("Head", FRAME_ROBOT, target, 56, time)
 ```
 With `transformInterpolations()` you can also send a list of target HTMs and control multiple effectors with a single method call.
 
 ### `setPositions()`
 
 The parameters of the [setPositions()](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian-api.html#ALMotionProxy::setPositions__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.floatCR.AL::ALValueCR) method are:
-* vector with effector names to be controlled ("Head", "LArm", "Torso", etc)
+* vector with effector names to be controlled ("Head", "LArm", "Torso", etc.)
 * vector of frames (FRAME_TORSO = 0, FRAME_WORLD = 1, FRAME_ROBOT = 2)
 * vector with absolute poses (x, y, z, wx, wy, wz) in meters and radians
 * the fraction of the maximum speed that should be used
-* vector of axis masks to define what you want to control
+* vector of axis masks to determine what you want to control
 
 Since it is a non-blocking call, you might want to use `time.sleep()` to allow some time for the execution of the movement. The method call should be similar to this:
 
 ```python
 target = [x, y, z, wx, wy, wz]
 
-motion_proxy.setPositions("LArm", motion.FRAME_ROBOT, target, 0.5, 7)
+motion_proxy.setPositions("LArm", FRAME_ROBOT, target, 0.5, 7)
 time.sleep(1)
 ```
 You can pass one target pose vector or a list of them to the method, but since it is a non-blocking one, you can not control multiple effectors with a single method call, which means you would need to call `setPositions()` again if you want to control not only the left arm, but the head too, for example.
@@ -198,7 +199,7 @@ target = [r11, r12, r13, x,
           r31, r32, r33, z,
           0,   0,   0,   1]
 
-motion_proxy.setTransforms("Head", motion.FRAME_ROBOT, target, 0.5, 7)
+motion_proxy.setTransforms("Head", FRAME_ROBOT, target, 0.5, 7)
 time.sleep(1)
 ```
 
