@@ -100,13 +100,12 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 
 There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) and relative times or maximum speed fraction as parameters. The following table summarizes the options:
 
-|||
+|Method|Properties and parameters|
 |--------------------------------:|---------------------------------------------------------------------|
 |  `positionInterpolations()` | blocking<br>pose vector<br>vector of relative times for the path points |
 | `transformInterpolations()` | blocking<br>HTM<br>vector of relative times for the path points         |
 |            `setPositions()` | non-blocking<br>pose vector<br>fraction of maximum speed                |
 |           `setTransforms()` | non-blocking<br>HTM<br>fraction of maximum speed                        |
-|||
 
 The blocking methods provide smoother movements and you can control more than one effector with a single call of the method, which is not possible with `setPositions()` and `setTranforms()`. The blocking methods accept the attribute `post`, which makes them be executed in the background so you will be able to call another method simultaneously (check an example of using the `post` attribute [here](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)#making-nao-walk-and-speak-at-the-same-time)). Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
 
@@ -204,18 +203,17 @@ time.sleep(1)
 ```
 
 ## Joint control
-There are also four methods to control the robot joints (or chains/groups of joints). They are listed in the table below
+There are also four methods to control the robot joints (or chains/groups of joints). As in the cartesian control, they differ in being blocking or non-blocking and the parameters they receive. The four methods are listed in the table below
 
-|||
+|Method|Properties and parameters|
 |--------------------------------:|------------------------------------------------------------------------------------------------------|
 |          `angleInterpolation()` | blocking<br>vector of relative times for the path points as parameter<br>absolute or relative angles |
 | `angleInterpolationWithSpeed()` | blocking<br>fraction of maximum speed as parameter<br>absolute angles                                |
 |                   `setAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>absolute angles                            |
 |                `changeAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>relative angles                            |
-|||
 
 ### `angleInterpolation()`
-To control a single joint, the HeadYaw for example, you can define a vector with target absolute or relative angles and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each one. The last parameter specifies if the angles are absolute (True) or not (False):
+To control a single joint, the HeadYaw for example, you can define a vector with target absolute or relative angles and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each target. The last parameter specifies if the angles are absolute (True) or not (False):
 
 ```python
 target = [theta1, theta2]
@@ -225,12 +223,12 @@ motion_proxy.angleInterpolation("HeadYaw", target, [1, 2], True)
 You can control a chain or a group of joints together in a single method call. The joints names parameter can be the chain name or the list of joints names. For example, to control all six joints of the left arm, you could use:
 
 ```python
-target_j1 = [thetaj11, thetaj12]
-target_j2 = [thetaj21, thetaj22]
-target_j3 = [thetaj31, thetaj32]
-target_j4 = [thetaj41, thetaj42]
-target_j5 = [thetaj51, thetaj52]
-target_j6 = [thetaj61, thetaj62]
+target_j1 = [theta_j11, theta_j12]
+target_j2 = [theta_j21, theta_j22]
+target_j3 = [theta_j31, theta_j32]
+target_j4 = [theta_j41, theta_j42]
+target_j5 = [theta_j51, theta_j52]
+target_j6 = [theta_j61, theta_j62]
 target = [target_j1, target_j2, target_j3, target_j4, target_j5, target_j6]
 
 relative_times = [[1, 2], [1, 2], [1, 2], [1, 2], [1, 2], [1, 2]]
@@ -256,6 +254,7 @@ As a non-blocking method, [setAngles()](http://doc.aldebaran.com/2-1/naoqi/motio
 target = theta1
 
 motion_proxy.setAngles("HeadYaw", target, 0.1)
+time.sleep(1)
 ```
 
 
