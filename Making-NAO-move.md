@@ -213,11 +213,19 @@ There are also four methods to control the robot joints (or chains/groups of joi
 |                `changeAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>relative angles                            |
 
 ### `angleInterpolation()`
-To control a single joint, the HeadYaw for example, you can define a vector with target absolute or relative angles and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each target. The last parameter specifies if the angles are absolute (True) or not (False):
+To control a single joint, the HeadYaw for example, you can define a vector with target absolute angles or a target relative angle and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each target. The last parameter specifies if the angles are absolute (True) or not (False):
 
 ```python
 target = [theta1, theta2]
 motion_proxy.angleInterpolation("HeadYaw", target, [1, 2], True)
+```
+
+When using relative angles, use only one target per method call (instead of a vector of targets) to achieve the correct movement:
+```python
+targets = [theta1, theta2]
+
+for target in targets:
+    motion_proxy.angleInterpolation("HeadYaw", target, 1, False)
 ```
 
 You can control a chain or a group of joints together in a single method call. The joints names parameter can be the chain name or the list of joints names. For example, to control all six joints of the left arm, you could use:
