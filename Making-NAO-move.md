@@ -257,4 +257,12 @@ motion_proxy.setAngles("HeadYaw", target, 0.1)
 time.sleep(1)
 ```
 
+### `changeAngles()`
+The [changeAngles()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::changeAngles__AL::ALValueCR.AL::ALValueCR.floatCR) method also accepts only one target per joint in each call, and the angles change relative to the current orientation of each joint. For the left arm chain, you could use something like this:
 
+```python
+target = [target_j1, target_j2, target_j3, target_j4, target_j5, target_j6]
+
+motion_proxy.changeAngles("LArm", target, 0.1)
+time.sleep(1)
+```
