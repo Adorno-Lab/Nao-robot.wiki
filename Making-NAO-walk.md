@@ -12,5 +12,5 @@ The [`moveTo()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html
 
 The parameters are the translation along x-axis and y-axis (in meters) and the rotation around z-axis (in radians). The translations and rotations are with respect to the FRAME_ROBOT at the moment the command is given, and not the moving frame.
 
-This method also accepts parameters to configure the robot's gait, for example, change the height of its steps. You can find more about it [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk.html#move-config).
+This method also accepts parameters to configure the robot's gait, for example, changing the height of its steps. You can find more about it [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk.html#move-config).
 
