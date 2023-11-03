@@ -23,21 +23,21 @@ The ALProxy object lets you create a [proxy](http://doc.aldebaran.com/2-1/dev/na
 
 The NAOqi module dedicated to robot speech is the [ALTextToSpeech](http://doc.aldebaran.com/2-1/naoqi/audio/altexttospeech.html#altexttospeech) and the `say()` method makes the robot pronounce the string given as parameter. So, to make NAO speak:
 ```python
-tts = ALProxy("ALTextToSpeech", <robot ip>, 9559)
-tts.say("Hello, world!")
+TTS_proxy = ALProxy("ALTextToSpeech", <robot ip>, 9559)
+TTS_proxy.say("Hello, world!")
 ```
 
 ## Making NAO walk:
 The module dedicated to robot motion is the [ALMotion](http://doc.aldebaran.com/2-1/naoqi/motion/almotion.html). First, the robot will not move unless you set the [stiffness](http://doc.aldebaran.com/2-1/glossary.html#term-stiffness)/[hardness](http://doc.aldebaran.com/2-1/glossary.html#term-hardness) of the joints to something that is not 0:
 
 ```python
-motion = ALProxy("ALMotion", <robot ip>, 9559)
-motion.setStiffnesses("Body", 1.0)
+motion_proxy = ALProxy("ALMotion", <robot ip>, 9559)
+motion_proxy.setStiffnesses("Body", 1.0)
 ```
 
 Then, put the robot in a correct position, using
 ```python
-motion.moveInit()
+motion_proxy.moveInit()
 ```
 Finally, use the method `moveTo(x, y, theta)` to make the robot walk. This will make the robot move to the given pose in the ground plane, relative to the robot frame. The parameters are the distance along the X axis (meters), the distance along the Y axis (meters), and the rotation around the Z axis (radians), respectively.
 
@@ -45,25 +45,25 @@ Finally, use the method `moveTo(x, y, theta)` to make the robot walk. This will 
 
 This method is a [blocking call](http://doc.aldebaran.com/2-1/dev/naoqi/index.html#blocking-and-non-blocking-calls), which means that the next instruction will be executed only after the walk task is finished. With the following command, the robot should move 0.5m forward:
 ```python
-motion.moveTo(0.5, 0, 0)
+motion_proxy.moveTo(0.5, 0, 0)
 ```
 
 
 ## Making NAO walk and speak at the same time
 Every proxy you create has an attribute named `post` that you can use to call long methods in the background. If instead of the `motion.moveTo` command used before, you use
 ```python
-motion.post.moveTo(0.5, 0, 0)
+motion_proxy.post.moveTo(0.5, 0, 0)
 ```
 you will be able to call another method simultaneously. The following commands should make the robot walk and talk at the same time:
 ```python
-motion.post.moveTo(0.5, 0, 0)
-tts.say("I'm walking and talking")
+motion_proxy.post.moveTo(0.5, 0, 0)
+TTS_proxy.say("I'm walking and talking")
 ```
 
 With `post`, you can also wait until a task is finished, using the `wait()` method. For that, create an id for the task and use it as parameter for the waiting:
 ```python
-id_motion = motion.post.moveTo(0.5, 0, 0)
-motion.wait(id_motion, 0)
+id_motion = motion_proxy.post.moveTo(0.5, 0, 0)
+motion_proxy.wait(id_motion, 0)
 ```
 
 
