@@ -21,5 +21,17 @@ The three methods can be used to configure the robot's gait, for example changin
 ### `moveTo()`
 The [`moveTo()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#ALMotionProxy::moveTo__floatCR.floatCR.floatCR) method was briefly covered in the [First steps tutorial](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)), and it sends the robot to a given pose in the ground plane relative to [FRAME_ROBOT](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#frames). 
 
-The parameters are the translation along x-axis and y-axis (in meters) and the rotation around z-axis (in radians). The translations and rotations are with respect to the FRAME_ROBOT at the moment the command is given.
+The parameters are the translation along x-axis and y-axis (in meters) and the rotation around z-axis (in radians). The translations and rotations are with respect to the FRAME_ROBOT at the moment the command is given. The method is a blocking call.
 
+```python
+motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
+motion_proxy.moveTo(x, y, theta)
+```
+
+### `move()`
+The [`move()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#ALMotionProxy::move__floatCR.floatCR.floatCR) method sets the linear and angular velocities along the x and y axes and around the z axis of FRAME_ROBOT. The velocities are in meters per second and radians per second. To move in negative directions, use negative values. The method is a non-blocking call, so a new command overwrites the previous one.
+
+```python
+motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
+motion_proxy.moveTo(v_x, v_y, w_z)
+```
