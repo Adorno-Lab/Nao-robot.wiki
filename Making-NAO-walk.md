@@ -33,5 +33,37 @@ The [`move()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#A
 
 ```python
 motion_proxy = ALProxy("ALMotion", ROBOT_IP, PORT)
-motion_proxy.moveTo(v_x, v_y, w_z)
+motion_proxy.moveTo(x_vel, y_vel, theta_vel)
 ```
+
+Using velocity commands requires a stopping condition. This could be a voice command or the detection of something, for example. When you only care about the final pose, the `move()` command would be a more appropriate choice, but if the velocities are also important, you can use the robot displacements to set the stopping conditions too. The [`getRobotPosition()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#ALMotionProxy::getRobotPosition__bCR) method returns the robot pose (position and orientation) relative to [FRAME_WORLD](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#frames). This frame is defined at the moment the robot is turned on. The robot's movements are not sufficiently precise for this frame to be used to track the robot pose during a long sequence of movements, because of the accumulated errors. For example, if you alternate `wakeUp()` and `rest()` commands multiple times, you will notice that the robot turns a bit after each repetition, ending up with a big error in the angle given by the `getRobotPosition()` method.
+
+However, you can still use the `getRobotPosition()` to calculate the displacement and use it to set the stopping condition. Using this approach could be something like this
+
+```python
+initial_pose = motion_proxy.getRobotPosition(False)
+
+
+while True:
+    current_pose = motion_proxy.getRobotPosition(False)
+    delta_x = current_pose[0] - initial_pose[0]
+    delta_y = current_pose[1] - initial_pose[1]
+    delta_theta = current_pose[1] - initial_pose[1]
+
+    if abs(delta_x) < target_displacement_x:
+        x_vel = 0
+    if abs(delta_y) < distance_y:
+        y_vel = 0
+    if abs(delta_x) < angle_theta:
+        theta_vel = 0
+
+    motion_proxy.move(x_vel, y_vel, theta_vel)
+    
+    if x_vel == 0 and y_vel == 0 and theta_vel == 0:
+        motion_proxy.waitUntilMoveIsFinished()
+        break
+```
+
+In the above example, a WHILE loop checks the displacemnt in x and y and the rotation around z relative to the initial robot pose, and updates the velocity commands. When the target displacement and angles are achieved, the velocities are set to zero to make the robot stop. After sending the `move(0,0,0)` command, you can use the [`waitUntilMoveIsFinished()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#ALMotionProxy::waitUntilMoveIsFinished) method to block the code until the robot stops, then break the loop and continue with the script.
+
+You can also reduce the velocity as the robot approaches the target pose. Check the example code for a working example of this approach. You can use whatever stopping condition you want, but remember to include one in your script, to avoid having to send an emergency stop command or causing accidents that could damage the robot.
