@@ -2,7 +2,7 @@ _Note: This tutorial was tested on a Ubuntu 20.04.6 LTS (64 bits) machine with t
 
 ---
 
-First, [download](https://www.aldebaran.com/en/support/nao-6/downloads-softwares) the Python SDK and extract the tar.gz.
+First, download the Python SDK from the [website](https://www.aldebaran.com/en/support/nao-6/downloads-softwares) and extract the tar.gz.
 
 Set the environment variables PYTHONPATH and DYLD_LIBRARY_PATH to your /path/to/python-sdk. On Ubuntu, you can do it with the following commands on terminal:
 
