@@ -52,7 +52,7 @@ This chain is composed of two joints, located at the same position in the robot.
 | HeadYaw    | 1 | $\theta_1$ | $0$ | $0$ | $-\pi/2$ <tr></tr> |
 | HeadPitch  | 2 | $\theta_2$ | $0$ | $0$ |   $0$    <tr></tr> |
 
-Considering the torso as the reference frame, the transformation from torso to the beginning of the chain is a translation of _NeckOffsetZ_ along the $z$-axis, i.e., 
+Considering the torso as the reference frame, the transformation from torso to the beginning of the chain is a translation of $NeckOffsetZ$ along the $z$-axis, i.e., 
 $$T_z(\mathrm{NeckOffsetZ}).$$
 
 The transformation from the last joint of the chain to the top camera is
