@@ -1,0 +1,22 @@
+The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below shows the robot in the zero posture (i.e., when all the joints have value zero) and a diagram illustrating and naming the joints, according to the Aldebaran documentation.
+
+[image]
+
+We divided the robot in five kinematic chains: head, left arm, right arm, left leg, and right leg. After we obtain the Denavit-Hartenberg (DH) parameters of each kinematic chain, we set the reference to the robot's torso and set an end effector, obtaining the respective transformations. A translation is represented by $T^{reference}(\mathrm{axis}, \mathrm{distance})$, for example, $T^{T}(x,1)$ represents a translation of $1$ meter along the x-axis of the frame of the torso, $\mathcal{F}_T$. Similarly, a rotation is represented by $R^{reference}(\mathrm{axis}, \mathrm{angle})$, for example, $R^{2}(z,\pi)$ represents a rotation of $\pi$ radians around the z-axis of the frame of the second joint, $\mathcal{F}_2$. A sequence of movements, for example a rotation followed by a translation, is represented by $R^{T}(z,\pi)T^{T}(x,1)$, respecting the order of the transformations.
+
+We used the information (and the pictures) provided by the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot. The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words "roll", "pitch", and "yaw", somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams and the frames of the DH model to understand the movement of each one.
+
+
+### Head chain
+
+This chain is composed of two joints, located at the same position in the robot.
+
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/b227b736-31d1-49da-a1bc-72c754b34823"> </p>
+
+
+|            |   |  $\theta$  | $d$ | $a$ | $\alpha$ <tr></tr>| 
+|---|---|---|---|---|---|
+| HeadYaw    | 1 | $\theta_1$ | $0$ | $0$ | $-\pi/2$ <tr></tr>|
+| HeadPitch  | 2 | $\theta_2$ | $0$ | $0$ |   $0$    <tr></tr>|
+
+Considering the torso as the reference frame, the transformation to the beginning of the chain is a translation of NeckOffsetZ along the z-axis, i.e. $T^{T}(z,\mathrm{NeckOffsetZ})$.
