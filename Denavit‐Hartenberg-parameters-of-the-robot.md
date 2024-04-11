@@ -1,3 +1,5 @@
+> :memo: Note: The reader is assumed to be familiar with the Denavit-Hartenberg parameters convention and its usual nomenclature. For more information, please refer to [BOOK]. 
+
 The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below shows the robot in the zero posture (i.e., when all the joints have value zero) and a diagram illustrating and naming the joints, according to the Aldebaran documentation.
 
 [image]
@@ -49,3 +51,53 @@ The transformation from torso to the first joint is
 $$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
 The end effector of the left arm chain is the left hand, and the transformation from the last joint to it is
 $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
+
+### Right arm chain
+Similar to the left arm, this chain has also five joints, and is symmetric to the left arm, resulting in a similar set of DH parameters.
+
+|   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
+|:--|---|:-:|:-:|:-:|:-:|
+| RShoulderPitch | 1 | $\theta_1$       | $-\mathrm{ShoulderOffsetY}$ | $0$                      | $\pi/2$ <tr></tr>  |
+| RShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                         | $-\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
+| RElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$   | $0$                      | $-\pi/2$ <tr></tr> |
+| RElbowRoll     | 4 | $\theta_4$       | $0$                         | $0$                      | $\pi/2$ <tr></tr>  |
+| RWristYaw      | 5 | $\theta_5$       | $0$                         | $0$                      | $0$ <tr></tr>      |
+
+The transformation from torso to the start of the chain is
+$$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
+The transformation from the last joint to the right hand is
+$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
+
+### Left leg chain
+The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that while controlling these chains. The diagram and the DH parameters of the left leg are below.
+
+|   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
+|:--|---|:-:|:-:|:-:|:-:|
+| LHipYawPitch | 1 | $\theta_1+\pi/2$  | $0$                   | $0$                                         | $\pi/2$ <tr></tr>  |
+| LHipRoll     | 2 | $\theta_2+3\pi/4$ | $0$                   | $0$                                         | $\pi/2$ <tr></tr>  |
+| LHipPitch    | 3 | $\theta_3$        | $\mathrm{HipOffsetY}$ | $-\mathrm{HipOffsetZ}-\mathrm{ThighLength}$ | $0$ <tr></tr>      |
+| LKneePitch   | 4 | $\theta_4$        | $0$                   | $-\mathrm{TibiaLength}$                     | $0$ <tr></tr>      |
+| LAnklePitch  | 5 | $\theta_5$        | $0$                   | $0$                                         | $-\pi/2$ <tr></tr> |
+| LAnkleRoll   | 6 | $\theta_6$        | $0$                   | $0$                                         | $0$ <tr></tr>      |
+
+The transformation from torso to the pelvis joint, the first joint of the chain, is
+$$R_x(-\pi/4).$$
+From the last joint to the end effector, the left foot, the transformation is
+$$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
+
+### Right leg chain
+As expected, the right leg is also symmetric to the left leg, with the following DH parameters.
+
+|   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
+|:--|---|:-:|:-:|:-:|:-:|
+| RHipYawPitch | 1 | $\theta_1+\pi/2$ | $0$                    | $0$                                         | $\pi/2$ <tr></tr>  |
+| RHipRoll     | 2 | $\theta_2+\pi/4$ | $0$                    | $0$                                         | $\pi/2$ <tr></tr>  |
+| RHipPitch    | 3 | $\theta_3$       | $-\mathrm{HipOffsetY}$ | $-\mathrm{HipOffsetZ}-\mathrm{ThighLength}$ | $0$ <tr></tr>      |
+| RKneePitch   | 4 | $\theta_4$       | $0$                    | $-\mathrm{TibiaLength}$                     | $0$ <tr></tr>      |
+| RAnklePitch  | 5 | $\theta_5$       | $0$                    | $0$                                         | $-\pi/2$ <tr></tr> |
+| RAnkleRoll   | 6 | $\theta_6$       | $0$                    | $0$                                         | $0$ <tr></tr>      |
+
+The transformation from torso to the first joint is
+$$R_x(\pi/4).$$
+And, finally, the transformation from the last joint to the right foot is
+$$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
