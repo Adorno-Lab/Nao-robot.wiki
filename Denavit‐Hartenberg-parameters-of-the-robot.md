@@ -7,10 +7,26 @@ The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below sh
 The following table gives the values of the length parameters shown in the figure and other parameters that will be used later on, all obtained from Aldebaran documentation.
 
 |   |   |
-|:--|---|
-| NeckOffsetZ    | $0.1265$ m <tr></tr> |
-| BottomCameraX  | $0.05071$ m  <tr></tr> |
-| BottomCameraZ  | $0.01774$ m  <tr></tr> |
+|:--|:-:|
+| $\mathrm{NeckOffsetZ}$     | $0.1265$ m <tr></tr>    |
+| $\mathrm{BottomCameraX}$   | $0.05071$ m  <tr></tr>  |
+| $\mathrm{BottomCameraZ}$   | $0.01774$ m  <tr></tr>  |
+| $\mathrm{BottomCameraWY}$  | $0.6929$ rad  <tr></tr> |
+| $\mathrm{TopCameraX}$      | $0.05871$ m  <tr></tr>  |
+| $\mathrm{TopCameraZ}$      | $0.06364$ m  <tr></tr>  |
+| $\mathrm{TopCameraWY}$     | $0.0209$ rad  <tr></tr> |
+| $\mathrm{ShoulderOffsetZ}$ | $0.1$ m  <tr></tr>      |
+| $\mathrm{ShoulderOffsetY}$ | $0.098$ m  <tr></tr>    |
+| $\mathrm{ElbowOffsetY}$    | $0.015$ m  <tr></tr>    |
+| $\mathrm{UpperArmLength}$  | $0.105$ m  <tr></tr>    |
+| $\mathrm{LowerArmLength}$  | $0.05595$ m  <tr></tr>  |
+| $\mathrm{HandOffsetX}$     | $0.05775$ m  <tr></tr>  |
+| $\mathrm{HandOffsetZ}$     | $0.01231$ m  <tr></tr>  |
+| $\mathrm{HipOffsetZ}$      | $0.085$ m  <tr></tr>    |
+| $\mathrm{HipOffsetY}$      | $0.05$ m  <tr></tr>     |
+| $\mathrm{ThighLength}$     | $0.1$ m  <tr></tr>      |
+| $\mathrm{TibiaLength}$     | $0.1029$ m  <tr></tr>   |
+| $\mathrm{FootHeight}$      | $0.004519$ m  <tr></tr> |
 
 We divided the robot in five kinematic chains: head, left arm, right arm, left leg, and right leg. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we set the reference to the robot's torso and set an end effector, obtaining the respective transformations.
 
