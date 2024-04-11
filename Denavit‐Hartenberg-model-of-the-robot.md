@@ -1,0 +1,51 @@
+The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below shows the robot in the zero posture (i.e., when all the joints have value zero) and a diagram illustrating and naming the joints, according to the Aldebaran documentation.
+
+[image]
+
+We divided the robot in five kinematic chains: head, left arm, right arm, left leg, and right leg. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we set the reference to the robot's torso and set an end effector, obtaining the respective transformations.
+
+A translation is represented by
+$$T_\mathrm{axis}(\mathrm{distance}).$$
+For example, $T_x(1)$ represents a translation of $1$ meter along the $x$-axis. Similarly, a rotation is represented by 
+$$R_\mathrm{axis}(\mathrm{angle}),$$
+which means that $R_z(\pi)$ represents a rotation of $\pi$ radians around the $z$-axis. A sequence of movements, for example a rotation followed by a translation, is represented by 
+$$R_z(\pi)T_x(1),$$
+respecting the order of transformations.
+
+We used the information provided by the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot. The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH model shown here to understand the movement of each one.
+
+
+### Head chain
+
+This chain is composed of two joints, located at the same position in the robot. There are two end effectors of interest: the cameras, located on the top and bottom of the head. You can find more information about the cameras [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the diagram and the table with the DH parameters of the head chain
+
+[diagram including torso and cameras] 
+
+|   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
+|:--|---|:-:|:-:|:-:|:-:|
+| HeadYaw    | 1 | $\theta_1$ | $0$ | $0$ | $-\pi/2$ <tr></tr> |
+| HeadPitch  | 2 | $\theta_2$ | $0$ | $0$ |   $0$    <tr></tr> |
+
+Considering the torso as the reference frame, the transformation from torso to the beginning of the chain is a translation of _NeckOffsetZ_ along the $z$-axis, i.e., 
+$$T_z(\mathrm{NeckOffsetZ}).$$
+
+The transformation from the last joint of the chain to the top camera is
+$$R_x(\pi/2)T_z(\mathrm{TopCameraZ})T_x(\mathrm{TopCameraX})R_y(\mathrm{TopCameraWY}).$$
+From the last joint to the bottom camera, the transformation is 
+$$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{BottomCameraWY}).$$
+
+### Left arm chain
+This chain is composed of five joints. Aldebaran documentation is not clear about what it considers LHand to be, since it includes it in the list of joints [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#left-arm-joints), but not [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). We do not treat LHand as a joint, since it only opens and closes, with no effect to the pose of its frame. The diagram of the left arm chain and the table with its DH parameters are shown below.
+
+|   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
+|:--|---|:-:|:-:|:-:|:-:|
+| LShoulderPitch | 1 | $\theta_1$       | $\mathrm{ShoulderOffsetY}$ | $0$                     | $\pi/2$ <tr></tr>  |
+| LShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                        | $\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
+| LElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$  | $0$                     | $-\pi/2$ <tr></tr> |
+| LElbowRoll     | 4 | $\theta_4$       | $0$                        | $0$                     | $\pi/2$ <tr></tr>  |
+| LWristYaw      | 5 | $\theta_5$       | $0$                        | $0$                     | $0$ <tr></tr>      |
+
+The transformation from torso to the first joint is
+$$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
+The end effector of the left arm chain is the left hand, and the transformation from the last joint to it is
+$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
