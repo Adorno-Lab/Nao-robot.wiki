@@ -26,7 +26,7 @@ The following table gives the values of the length parameters shown in the figur
 | $\mathrm{HipOffsetY}$      | $0.05$ m  <tr></tr>     |
 | $\mathrm{ThighLength}$     | $0.1$ m  <tr></tr>      |
 | $\mathrm{TibiaLength}$     | $0.1029$ m  <tr></tr>   |
-| $\mathrm{FootHeight}$      | $0.004519$ m  <tr></tr> |
+| $\mathrm{FootHeight}$      | $0.04519$ m  <tr></tr> |
 
 We divided the robot in five kinematic chains: head, left arm, right arm, left leg, and right leg. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we set the reference to the robot's torso and set an end effector, obtaining the respective transformations.
 
