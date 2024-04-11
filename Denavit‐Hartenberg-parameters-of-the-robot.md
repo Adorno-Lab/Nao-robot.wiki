@@ -4,6 +4,14 @@ The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below sh
 
 [image]
 
+The following table gives the values of the length parameters shown in the figure and other parameters that will be used later on, all obtained from Aldebaran documentation.
+
+|   |   |
+|:--|---|
+| NeckOffsetZ    | $0.1265$ m <tr></tr> |
+| BottomCameraX  | $0.05071$ m  <tr></tr> |
+| BottomCameraZ  | $0.01774$ m  <tr></tr> |
+
 We divided the robot in five kinematic chains: head, left arm, right arm, left leg, and right leg. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we set the reference to the robot's torso and set an end effector, obtaining the respective transformations.
 
 A translation is represented by
@@ -14,7 +22,7 @@ which means that $R_z(\pi)$ represents a rotation of $\pi$ radians around the $z
 $$R_z(\pi)T_x(1),$$
 respecting the order of transformations.
 
-We used the information provided by the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot. The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH model shown here to understand the movement of each one.
+The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH model shown here to understand the movement of each one. Check the diagrams from the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot. 
 
 
 ### Head chain
