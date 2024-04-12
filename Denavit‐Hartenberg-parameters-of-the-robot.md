@@ -40,12 +40,12 @@ which means that $R_z(\pi)$ represents a rotation of $\pi$ radians around the $z
 $$R_z(\pi)T_x(1),$$
 respecting the order of transformations.
 
-The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH model shown here to understand the movement of each one. Check the diagrams from the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot. 
+The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH models shown here to understand the movement of each one. Check the diagrams about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot in the documentation.
 
 
 ### Head chain
 
-This chain is composed of two joints, located at the same position in the robot. There are two end effectors of interest: the cameras, located on the top and bottom of the head. You can find more information about the cameras [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the diagram and the table with the DH parameters of the head chain.
+This chain is composed of two joints, located at the same position in the robot. There are two end effectors of interest: the two cameras, located on the top and bottom of the head. You can find more information about them [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the diagram and the table with the DH parameters of the head chain.
 
 [diagram including torso and cameras] 
 
