@@ -1,4 +1,6 @@
-> :memo: Note: The reader is assumed to be familiar with the Denavit-Hartenberg parameters convention and its usual nomenclature. For more information, please refer to [BOOK]. 
+> :memo: Note: The reader is assumed to be familiar with the Denavit-Hartenberg parameters convention and its usual nomenclature. For more information, please refer to Spong et al. (2006) and Siciliano et al. (2009).
+> - Spong, Mark W., Seth Hutchinson, and M. Vidyasagar. 2006. _Robot Modeling and Control_. New York, NY: Wiley.
+> - Siciliano, Bruno, Lorenzo Sciavicco, Luigi Villani, and Giuseppe Oriolo. 2009. _Robotics_. London: Springer London. 
 
 The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below shows the robot in the zero posture (i.e., when all the joints have value zero) and a diagram illustrating and naming the joints, according to the Aldebaran documentation.
 
@@ -43,7 +45,7 @@ The joints names given by Aldebaran will be needed to monitor and control the ro
 
 ### Head chain
 
-This chain is composed of two joints, located at the same position in the robot. There are two end effectors of interest: the cameras, located on the top and bottom of the head. You can find more information about the cameras [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the diagram and the table with the DH parameters of the head chain
+This chain is composed of two joints, located at the same position in the robot. There are two end effectors of interest: the cameras, located on the top and bottom of the head. You can find more information about the cameras [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the diagram and the table with the DH parameters of the head chain.
 
 [diagram including torso and cameras] 
 
