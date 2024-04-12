@@ -6,7 +6,7 @@ The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below sh
 
 [image]
 
-The following table gives the values of the length parameters shown in the figure and other parameters that will be used later on, all obtained from Aldebaran documentation.
+The following table gives the values of the length parameters shown in the figure and other parameters that will be used later on, all obtained from the documentation.
 
 |   |   |
 |:--|:-:|
