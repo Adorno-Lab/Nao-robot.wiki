@@ -42,7 +42,7 @@ $$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{Bo
 ### Left arm chain
 This chain is composed of five joints, from shoulder to wrist. The diagram of the left arm chain and the table with its DH parameters are shown below.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/d80b01b7-f546-4509-8460-4cf2506e3944" width="900"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/f9eb353c-2f89-4c38-ad4c-31ca9e90fb85" width="900"> </p>
 
 <div align="center">
 
@@ -64,6 +64,10 @@ $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-
 ### Right arm chain
 Similar to the left arm, this chain has also five joints, and is symmetric to the left arm, resulting in a similar set of DH parameters.
 
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/4ece8da6-6d45-473e-9a8b-3f00e8619c9c" width="900"> </p>
+
+<div align="center">
+
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
 | RShoulderPitch | 1 | $\theta_1$       | $-\mathrm{ShoulderOffsetY}$ | $0$                      | $\pi/2$ <tr></tr>  |
@@ -71,6 +75,8 @@ Similar to the left arm, this chain has also five joints, and is symmetric to th
 | RElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$   | $0$                      | $-\pi/2$ <tr></tr> |
 | RElbowRoll     | 4 | $\theta_4$       | $0$                         | $0$                      | $\pi/2$ <tr></tr>  |
 | RWristYaw      | 5 | $\theta_5$       | $0$                         | $0$                      | $0$ <tr></tr>      |
+
+</div>
 
 The transformation from torso to the start of the chain is
 $$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
