@@ -84,7 +84,7 @@ The transformation from the last joint to the right hand is
 $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
 
 ### Left leg chain
-The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that while controlling these chains. The diagram and the DH parameters of the left leg are below.
+The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that when controlling these chains. The diagram and the DH parameters of the left leg are below.
 
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
