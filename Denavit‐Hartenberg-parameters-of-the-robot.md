@@ -2,37 +2,13 @@
 > - Spong, Mark W., Seth Hutchinson, and M. Vidyasagar. 2006. _Robot Modeling and Control_. New York, NY: Wiley.
 > - Siciliano, Bruno, Lorenzo Sciavicco, Luigi Villani, and Giuseppe Oriolo. 2009. _Robotics_. London: Springer London. 
 
-The robot NAO H25 V5 (our robot) has 24 joints, all revolute. The image below shows the robot in the zero posture (i.e., when all the joints have value zero) and a diagram illustrating and naming the joints, according to the Aldebaran documentation.
+The image below shows the robot NAO H25 V5 (our robot) in the zero posture (i.e., when all the joints have value zero). The diagram on the right shows the position of the joints, all revolute and named following the Aldebaran documentation, and the five kinematics chains in which we divided the robot: head, left arm, right arm, left leg, and right leg.
 
-[image]
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/2eb3b5bd-4bb7-43a6-bd9d-a86e3a060caa" width="800"> </p>
 
-The following table gives the values of the length parameters shown in the figure and other parameters that will be used later on, all obtained from the documentation.
+The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH models shown here to understand the movement of each one. Check the diagrams about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot in the documentation.
 
-|   |   |
-|:--|:-:|
-| $\mathrm{NeckOffsetZ}$     | $0.1265$ m <tr></tr>    |
-| $\mathrm{BottomCameraX}$   | $0.05071$ m  <tr></tr>  |
-| $\mathrm{BottomCameraZ}$   | $0.01774$ m  <tr></tr>  |
-| $\mathrm{BottomCameraWY}$  | $0.6929$ rad  <tr></tr> |
-| $\mathrm{TopCameraX}$      | $0.05871$ m  <tr></tr>  |
-| $\mathrm{TopCameraZ}$      | $0.06364$ m  <tr></tr>  |
-| $\mathrm{TopCameraWY}$     | $0.0209$ rad  <tr></tr> |
-| $\mathrm{ShoulderOffsetZ}$ | $0.1$ m  <tr></tr>      |
-| $\mathrm{ShoulderOffsetY}$ | $0.098$ m  <tr></tr>    |
-| $\mathrm{ElbowOffsetY}$    | $0.015$ m  <tr></tr>    |
-| $\mathrm{UpperArmLength}$  | $0.105$ m  <tr></tr>    |
-| $\mathrm{LowerArmLength}$  | $0.05595$ m  <tr></tr>  |
-| $\mathrm{HandOffsetX}$     | $0.05775$ m  <tr></tr>  |
-| $\mathrm{HandOffsetZ}$     | $0.01231$ m  <tr></tr>  |
-| $\mathrm{HipOffsetZ}$      | $0.085$ m  <tr></tr>    |
-| $\mathrm{HipOffsetY}$      | $0.05$ m  <tr></tr>     |
-| $\mathrm{ThighLength}$     | $0.1$ m  <tr></tr>      |
-| $\mathrm{TibiaLength}$     | $0.1029$ m  <tr></tr>   |
-| $\mathrm{FootHeight}$      | $0.04519$ m  <tr></tr> |
-
-We divided the robot in five kinematic chains: head, left arm, right arm, left leg, and right leg. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we set the reference to the robot's torso and set an end effector, obtaining the respective transformations.
-
-A translation is represented by
+The torso frame is the reference of all five chains and each one has at least one possible end effector. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we obtain the transformations from torso to the first joint and from the last joint to the end effector. A translation is represented by
 $$T_\mathrm{axis}(\mathrm{distance}).$$
 For example, $T_x(1)$ represents a translation of $1$ meter along the $x$-axis. Similarly, a rotation is represented by 
 $$R_\mathrm{axis}(\mathrm{angle}),$$
@@ -40,30 +16,35 @@ which means that $R_z(\pi)$ represents a rotation of $\pi$ radians around the $z
 $$R_z(\pi)T_x(1),$$
 respecting the order of transformations.
 
-The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH models shown here to understand the movement of each one. Check the diagrams about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot in the documentation.
-
-
 ### Head chain
 
-This chain is composed of two joints, located at the same position in the robot. There are two end effectors of interest: the two cameras, located on the top and bottom of the head. You can find more information about them [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the diagram and the table with the DH parameters of the head chain.
+This chain is composed of two joints, HeadYaw and HeadPitch, located at the same position in the robot. There are two end effectors of interest: the two cameras, located on the top and bottom of the head. You can find more information about them [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the chain diagram, followed by the table with the DH parameters.
 
-[diagram including torso and cameras] 
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/60ef6a56-5a2a-435b-9799-6fce0a42be3b" width="800"> </p>
+
+<div align="center">
 
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
 | HeadYaw    | 1 | $\theta_1$ | $0$ | $0$ | $-\pi/2$ <tr></tr> |
 | HeadPitch  | 2 | $\theta_2$ | $0$ | $0$ |   $0$    <tr></tr> |
 
+</div>
+
 Considering the torso as the reference frame, the transformation from torso to the beginning of the chain is a translation of $\mathrm{NeckOffsetZ}$ along the $z$-axis, i.e., 
 $$T_z(\mathrm{NeckOffsetZ}).$$
 
 The transformation from the last joint of the chain to the top camera is
 $$R_x(\pi/2)T_z(\mathrm{TopCameraZ})T_x(\mathrm{TopCameraX})R_y(\mathrm{TopCameraWY}).$$
-From the last joint to the bottom camera, the transformation is 
+And from the last joint to the bottom camera is 
 $$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{BottomCameraWY}).$$
 
 ### Left arm chain
-This chain is composed of five joints. Aldebaran documentation is not clear about what it considers LHand to be, since it includes it in the list of joints [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#left-arm-joints), but not [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). We do not treat LHand as a joint, since it only opens and closes, with no effect to the pose of its frame. The diagram of the left arm chain and the table with its DH parameters are shown below.
+This chain is composed of five joints, from shoulder to wrist. The diagram of the left arm chain and the table with its DH parameters are shown below.
+
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/d80b01b7-f546-4509-8460-4cf2506e3944" width="900"> </p>
+
+<div align="center">
 
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
@@ -72,6 +53,8 @@ This chain is composed of five joints. Aldebaran documentation is not clear abou
 | LElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$  | $0$                     | $-\pi/2$ <tr></tr> |
 | LElbowRoll     | 4 | $\theta_4$       | $0$                        | $0$                     | $\pi/2$ <tr></tr>  |
 | LWristYaw      | 5 | $\theta_5$       | $0$                        | $0$                     | $0$ <tr></tr>      |
+
+</div>
 
 The transformation from torso to the first joint is
 $$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
@@ -127,3 +110,35 @@ The transformation from torso to the first joint is
 $$R_x(\pi/4).$$
 And, finally, the transformation from the last joint to the right foot is
 $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
+
+---
+
+|   |   |
+|:--|:-:|
+| $\mathrm{NeckOffsetZ}$     | $0.1265$ m <tr></tr>    |
+| $\mathrm{BottomCameraX}$   | $0.05071$ m  <tr></tr>  |
+| $\mathrm{BottomCameraZ}$   | $0.01774$ m  <tr></tr>  |
+| $\mathrm{BottomCameraWY}$  | $0.6929$ rad  <tr></tr> |
+| $\mathrm{TopCameraX}$      | $0.05871$ m  <tr></tr>  |
+| $\mathrm{TopCameraZ}$      | $0.06364$ m  <tr></tr>  |
+| $\mathrm{TopCameraWY}$     | $0.0209$ rad  <tr></tr> |
+
+|   |   |
+|:--|:-:|
+| $\mathrm{ShoulderOffsetZ}$ | $0.1$ m  <tr></tr>      |
+| $\mathrm{ShoulderOffsetY}$ | $0.098$ m  <tr></tr>    |
+| $\mathrm{ElbowOffsetY}$    | $0.015$ m  <tr></tr>    |
+| $\mathrm{UpperArmLength}$  | $0.105$ m  <tr></tr>    |
+| $\mathrm{LowerArmLength}$  | $0.05595$ m  <tr></tr>  |
+| $\mathrm{HandOffsetX}$     | $0.05775$ m  <tr></tr>  |
+| $\mathrm{HandOffsetZ}$     | $0.01231$ m  <tr></tr>  |
+
+|   |   |
+|:--|:-:|
+| $\mathrm{HipOffsetZ}$      | $0.085$ m  <tr></tr>    |
+| $\mathrm{HipOffsetY}$      | $0.05$ m  <tr></tr>     |
+| $\mathrm{ThighLength}$     | $0.1$ m  <tr></tr>      |
+| $\mathrm{TibiaLength}$     | $0.1029$ m  <tr></tr>   |
+| $\mathrm{FootHeight}$      | $0.04519$ m  <tr></tr> |
+
+Aldebaran documentation is not clear about what it considers LHand to be, since it includes it in the list of joints [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#left-arm-joints), but not [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). We do not treat LHand as a joint, since it only opens and closes, with no effect to the pose of its frame. 
