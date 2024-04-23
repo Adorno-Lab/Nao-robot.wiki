@@ -34,9 +34,9 @@ This chain is composed of two joints, HeadYaw and HeadPitch, located at the same
 Considering the torso as the reference frame, the transformation from torso to the beginning of the chain is a translation of $\mathrm{NeckOffsetZ}$ along the $z$-axis, i.e., 
 $$T_z(\mathrm{NeckOffsetZ}).$$
 
-The transformation from the last joint of the chain to the top camera is
+The transformation from the last joint frame to the top camera is
 $$R_x(\pi/2)T_z(\mathrm{TopCameraZ})T_x(\mathrm{TopCameraX})R_y(\mathrm{TopCameraWY}).$$
-And from the last joint to the bottom camera is 
+And from the last joint frame to the bottom camera is 
 $$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{BottomCameraWY}).$$
 
 ### Left arm chain
@@ -48,17 +48,17 @@ This chain is composed of five joints, from shoulder to wrist. The diagram of th
 
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
-| LShoulderPitch | 1 | $\theta_1$       | $\mathrm{ShoulderOffsetY}$ | $0$                     | $\pi/2$ <tr></tr>  |
-| LShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                        | $\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
-| LElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$  | $0$                     | $-\pi/2$ <tr></tr> |
-| LElbowRoll     | 4 | $\theta_4$       | $0$                        | $0$                     | $\pi/2$ <tr></tr>  |
-| LWristYaw      | 5 | $\theta_5$       | $0$                        | $0$                     | $0$ <tr></tr>      |
+| LShoulderPitch | 1 | $\theta_1$       | $0$                       | $0$                     | $\pi/2$ <tr></tr>  |
+| LShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                       | $\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
+| LElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$ | $0$                     | $-\pi/2$ <tr></tr> |
+| LElbowRoll     | 4 | $\theta_4$       | $0$                       | $0$                     | $\pi/2$ <tr></tr>  |
+| LWristYaw      | 5 | $\theta_5$       | $0$                       | $0$                     | $0$ <tr></tr>      |
 
 </div>
 
-The transformation from torso to the first joint is
-$$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
-The end effector of the left arm chain is the left hand, and the transformation from the last joint to it is
+The transformation from torso to the first joint frame is
+$$T_z(\mathrm{ShoulderOffsetZ})T_y(\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
+The end effector of the left arm chain is the left hand, and the transformation from the last joint frame to it is
 $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
 
 ### Right arm chain
@@ -70,17 +70,17 @@ Similar to the left arm, this chain has also five joints, and is symmetric to th
 
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
-| RShoulderPitch | 1 | $\theta_1$       | $-\mathrm{ShoulderOffsetY}$ | $0$                      | $\pi/2$ <tr></tr>  |
-| RShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                         | $-\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
-| RElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$   | $0$                      | $-\pi/2$ <tr></tr> |
-| RElbowRoll     | 4 | $\theta_4$       | $0$                         | $0$                      | $\pi/2$ <tr></tr>  |
-| RWristYaw      | 5 | $\theta_5$       | $0$                         | $0$                      | $0$ <tr></tr>      |
+| RShoulderPitch | 1 | $\theta_1$       | $0$                       | $0$                      | $\pi/2$ <tr></tr>  |
+| RShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                       | $-\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
+| RElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$ | $0$                      | $-\pi/2$ <tr></tr> |
+| RElbowRoll     | 4 | $\theta_4$       | $0$                       | $0$                      | $\pi/2$ <tr></tr>  |
+| RWristYaw      | 5 | $\theta_5$       | $0$                       | $0$                      | $0$ <tr></tr>      |
 
 </div>
 
 The transformation from torso to the start of the chain is
-$$T_z(\mathrm{ShoulderOffsetZ})R_x(-\pi/2).$$
-The transformation from the last joint to the right hand is
+$$T_z(\mathrm{ShoulderOffsetZ})T_y(-\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
+The transformation from the last joint frame to the right hand is
 $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
 
 ### Left leg chain
@@ -88,18 +88,22 @@ The legs have the longest chains, with six joints each. However, as said in the 
 
 <p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/c0aa2970-c6bb-4e97-b847-aba1f8a230b5" width="800"> </p>
 
+<div align="center">
+
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
-| LHipYawPitch | 1 | $\theta_1+\pi/2$  | $0$                   | $0$                                         | $\pi/2$ <tr></tr>  |
-| LHipRoll     | 2 | $\theta_2+3\pi/4$ | $0$                   | $0$                                         | $\pi/2$ <tr></tr>  |
-| LHipPitch    | 3 | $\theta_3$        | $\mathrm{HipOffsetY}$ | $-\mathrm{HipOffsetZ}-\mathrm{ThighLength}$ | $0$ <tr></tr>      |
-| LKneePitch   | 4 | $\theta_4$        | $0$                   | $-\mathrm{TibiaLength}$                     | $0$ <tr></tr>      |
-| LAnklePitch  | 5 | $\theta_5$        | $0$                   | $0$                                         | $-\pi/2$ <tr></tr> |
-| LAnkleRoll   | 6 | $\theta_6$        | $0$                   | $0$                                         | $0$ <tr></tr>      |
+| LHipYawPitch | 1 | $\theta_1+\pi/2$  | $0$ | $0$                     | $\pi/2$ <tr></tr>  |
+| LHipRoll     | 2 | $\theta_2+3\pi/4$ | $0$ | $0$                     | $\pi/2$ <tr></tr>  |
+| LHipPitch    | 3 | $\theta_3$        | $0$ | $-\mathrm{ThighLength}$ | $0$ <tr></tr>      |
+| LKneePitch   | 4 | $\theta_4$        | $0$ | $-\mathrm{TibiaLength}$ | $0$ <tr></tr>      |
+| LAnklePitch  | 5 | $\theta_5$        | $0$ | $0$                     | $-\pi/2$ <tr></tr> |
+| LAnkleRoll   | 6 | $\theta_6$        | $0$ | $0$                     | $0$ <tr></tr>      |
 
-The transformation from torso to the pelvis joint, the first joint of the chain, is
-$$R_x(-\pi/4).$$
-From the last joint to the end effector, the left foot, the transformation is
+</div>
+
+The transformation from torso to the pelvis joint frame, the first of the chain, is
+$$T_y(\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(-\pi/4).$$
+From the last joint frame to the end effector, the left foot, the transformation is
 $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
 
 ### Right leg chain
@@ -107,16 +111,20 @@ As expected, the right leg is also symmetric to the left leg, with the following
 
 <p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/ef4f4c57-d884-425b-b938-2e209356a066" width="800"> </p>
 
+<div align="center">
+
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
-| RHipYawPitch | 1 | $\theta_1+\pi/2$ | $0$                    | $0$                                         | $\pi/2$ <tr></tr>  |
-| RHipRoll     | 2 | $\theta_2+\pi/4$ | $0$                    | $0$                                         | $\pi/2$ <tr></tr>  |
-| RHipPitch    | 3 | $\theta_3$       | $-\mathrm{HipOffsetY}$ | $-\mathrm{HipOffsetZ}-\mathrm{ThighLength}$ | $0$ <tr></tr>      |
-| RKneePitch   | 4 | $\theta_4$       | $0$                    | $-\mathrm{TibiaLength}$                     | $0$ <tr></tr>      |
-| RAnklePitch  | 5 | $\theta_5$       | $0$                    | $0$                                         | $-\pi/2$ <tr></tr> |
-| RAnkleRoll   | 6 | $\theta_6$       | $0$                    | $0$                                         | $0$ <tr></tr>      |
+| RHipYawPitch | 1 | $\theta_1+\pi/2$ | $0$ | $0$                     | $\pi/2$ <tr></tr>  |
+| RHipRoll     | 2 | $\theta_2+\pi/4$ | $0$ | $0$                     | $\pi/2$ <tr></tr>  |
+| RHipPitch    | 3 | $\theta_3$       | $0$ | $-\mathrm{ThighLength}$ | $0$ <tr></tr>      |
+| RKneePitch   | 4 | $\theta_4$       | $0$ | $-\mathrm{TibiaLength}$ | $0$ <tr></tr>      |
+| RAnklePitch  | 5 | $\theta_5$       | $0$ | $0$                     | $-\pi/2$ <tr></tr> |
+| RAnkleRoll   | 6 | $\theta_6$       | $0$ | $0$                     | $0$ <tr></tr>      |
 
-The transformation from torso to the first joint is
-$$R_x(\pi/4).$$
-And, finally, the transformation from the last joint to the right foot is
+</div>
+
+The transformation from torso to the first joint frame is
+$$T_y(-\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(\pi/4).$$
+And, finally, the transformation from the last joint frame to the right foot is
 $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
