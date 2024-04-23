@@ -86,6 +86,10 @@ $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-
 ### Left leg chain
 The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that when controlling these chains. The diagram and the DH parameters of the left leg are below.
 
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/c0aa2970-c6bb-4e97-b847-aba1f8a230b5" width="800"> </p>
+
+![leftleg](https://github.com/Adorno-Lab/Nao-robot/assets/50972618/c0aa2970-c6bb-4e97-b847-aba1f8a230b5)
+
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
 | LHipYawPitch | 1 | $\theta_1+\pi/2$  | $0$                   | $0$                                         | $\pi/2$ <tr></tr>  |
@@ -103,6 +107,7 @@ $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
 ### Right leg chain
 As expected, the right leg is also symmetric to the left leg, with the following DH parameters.
 
+
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
 | RHipYawPitch | 1 | $\theta_1+\pi/2$ | $0$                    | $0$                                         | $\pi/2$ <tr></tr>  |
@@ -116,35 +121,3 @@ The transformation from torso to the first joint is
 $$R_x(\pi/4).$$
 And, finally, the transformation from the last joint to the right foot is
 $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
-
----
-
-|   |   |
-|:--|:-:|
-| $\mathrm{NeckOffsetZ}$     | $0.1265$ m <tr></tr>    |
-| $\mathrm{BottomCameraX}$   | $0.05071$ m  <tr></tr>  |
-| $\mathrm{BottomCameraZ}$   | $0.01774$ m  <tr></tr>  |
-| $\mathrm{BottomCameraWY}$  | $0.6929$ rad  <tr></tr> |
-| $\mathrm{TopCameraX}$      | $0.05871$ m  <tr></tr>  |
-| $\mathrm{TopCameraZ}$      | $0.06364$ m  <tr></tr>  |
-| $\mathrm{TopCameraWY}$     | $0.0209$ rad  <tr></tr> |
-
-|   |   |
-|:--|:-:|
-| $\mathrm{ShoulderOffsetZ}$ | $0.1$ m  <tr></tr>      |
-| $\mathrm{ShoulderOffsetY}$ | $0.098$ m  <tr></tr>    |
-| $\mathrm{ElbowOffsetY}$    | $0.015$ m  <tr></tr>    |
-| $\mathrm{UpperArmLength}$  | $0.105$ m  <tr></tr>    |
-| $\mathrm{LowerArmLength}$  | $0.05595$ m  <tr></tr>  |
-| $\mathrm{HandOffsetX}$     | $0.05775$ m  <tr></tr>  |
-| $\mathrm{HandOffsetZ}$     | $0.01231$ m  <tr></tr>  |
-
-|   |   |
-|:--|:-:|
-| $\mathrm{HipOffsetZ}$      | $0.085$ m  <tr></tr>    |
-| $\mathrm{HipOffsetY}$      | $0.05$ m  <tr></tr>     |
-| $\mathrm{ThighLength}$     | $0.1$ m  <tr></tr>      |
-| $\mathrm{TibiaLength}$     | $0.1029$ m  <tr></tr>   |
-| $\mathrm{FootHeight}$      | $0.04519$ m  <tr></tr> |
-
-Aldebaran documentation is not clear about what it considers LHand to be, since it includes it in the list of joints [here](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#left-arm-joints), but not [here](http://doc.aldebaran.com/2-1/family/robots/bodyparts.html#effector-chain). We do not treat LHand as a joint, since it only opens and closes, with no effect to the pose of its frame. 
