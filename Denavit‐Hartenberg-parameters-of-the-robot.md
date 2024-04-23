@@ -88,8 +88,6 @@ The legs have the longest chains, with six joints each. However, as said in the 
 
 <p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/c0aa2970-c6bb-4e97-b847-aba1f8a230b5" width="800"> </p>
 
-![leftleg](https://github.com/Adorno-Lab/Nao-robot/assets/50972618/c0aa2970-c6bb-4e97-b847-aba1f8a230b5)
-
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
 | LHipYawPitch | 1 | $\theta_1+\pi/2$  | $0$                   | $0$                                         | $\pi/2$ <tr></tr>  |
@@ -107,6 +105,7 @@ $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
 ### Right leg chain
 As expected, the right leg is also symmetric to the left leg, with the following DH parameters.
 
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/ef4f4c57-d884-425b-b938-2e209356a066" width="800"> </p>
 
 |   |   | $\theta$ | $d$ | $a$ | $\alpha$ <tr></tr> | 
 |:--|---|:-:|:-:|:-:|:-:|
