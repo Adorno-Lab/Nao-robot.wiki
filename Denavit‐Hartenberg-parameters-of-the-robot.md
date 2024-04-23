@@ -2,7 +2,7 @@
 > - Spong, Mark W., Seth Hutchinson, and M. Vidyasagar. 2006. _Robot Modeling and Control_. New York, NY: Wiley.
 > - Siciliano, Bruno, Lorenzo Sciavicco, Luigi Villani, and Giuseppe Oriolo. 2009. _Robotics_. London: Springer London. 
 
-The image below shows the robot NAO H25 V5 (our robot) in the zero posture (i.e., when all the joints have value zero). The diagram on the right shows the position of the joints, all revolute and named following the Aldebaran documentation, and the five kinematics chains in which we divided the robot: head, left arm, right arm, left leg, and right leg.
+The image below shows the robot NAO H25 V5 (our robot) in the zero posture (i.e., when all the joints have value zero). The diagram on the right shows the position of the joints in the robot body, all revolute and named following the Aldebaran documentation, and the five kinematics chains in which we divided the robot: head, left arm, right arm, left leg, and right leg.
 
 <p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/2eb3b5bd-4bb7-43a6-bd9d-a86e3a060caa" width="800"> </p>
 
