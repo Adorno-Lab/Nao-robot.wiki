@@ -4,11 +4,11 @@
 
 The image below shows the robot NAO H25 V5 (our robot) in the zero posture (i.e., when all the joints have value zero). The diagram on the right shows the position of the joints, all revolute and named following the Aldebaran documentation, and the five kinematic chains in which we divided the robot: head, left arm, right arm, left leg, and right leg.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/2029b231-f7fe-497a-ac9c-3fe520abb91c" width="800"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/a4fa915e-e95b-46f5-9b2d-5ef84ab27a68" width="100%"> </p>
 
 The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH models shown here to understand the movement of each one. Check the diagrams in the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot.
 
-The torso frame is the reference of all five chains and each one has at least one possible end effector. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we obtain the transformations from torso to the first joint and from the last joint to the end-effector. A translation is represented by
+The torso frame is the reference of all five chains. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we obtain the transformations from torso to the first joint and from the last joint to the end-effector. A translation is represented by
 $$T_\mathrm{axis}(\mathrm{distance}).$$
 For example, $T_x(1)$ represents a translation of $1$ meter along the $x$-axis. Similarly, a rotation is represented by 
 $$R_\mathrm{axis}(\mathrm{angle}),$$
@@ -20,7 +20,8 @@ respecting the order of transformations.
 
 This chain is composed of two joints, HeadYaw and HeadPitch, located at the same position in the robot. There are two end-effectors of interest: the two cameras, located on the top and bottom of the head. You can find more information about them [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the chain diagram, followed by the table with the DH parameters.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/a9103dd0-6356-42ef-8088-2262fe3c36eb" width="800"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/65b4962a-73bd-47b1-99ce-5502ae65b978" width="100%"> </p>
+
 
 <div align="center">
 
@@ -42,7 +43,7 @@ $$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{Bo
 ### Left arm chain
 This chain is composed of five joints, from shoulder to wrist. The diagram of the left arm chain and the table with its DH parameters are shown below.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/c7c8ed62-ce8d-409e-915b-eaa7bc59c753" width="800"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/802e1452-2b1f-4d25-b6bd-688d7a6506b9" width="100%"> </p>
 
 <div align="center">
 
@@ -58,13 +59,13 @@ This chain is composed of five joints, from shoulder to wrist. The diagram of th
 
 The transformation from torso to the first joint frame is
 $$T_z(\mathrm{ShoulderOffsetZ})T_y(\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
-The end effector of the left arm chain is the left hand, and the transformation from the last joint frame to it is
+The end-effector of the left arm chain is the left hand, and the transformation from the last joint frame to it is
 $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
 
 ### Right arm chain
 Similar to the left arm, this chain has also five joints, and is symmetric to the left arm, resulting in a similar set of DH parameters.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/b2090e1f-7a73-4554-b129-066ed87965eb" width="900"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/ac724609-ecf2-4e29-a66d-263f4b52bb60" width="100%"> </p>
 
 <div align="center">
 
@@ -86,7 +87,7 @@ $$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-
 ### Left leg chain
 The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that when controlling these chains. The diagram and the DH parameters of the left leg are below.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/1aaefd4b-1025-46d4-8760-d15915f70234" width="800"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/b1a9af2e-4573-4c5e-a3f9-151ae1578efa" width="100%"> </p>
 
 <div align="center">
 
@@ -103,13 +104,13 @@ The legs have the longest chains, with six joints each. However, as said in the 
 
 The transformation from torso to the pelvis joint frame, the first of the chain, is
 $$T_y(\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(-\pi/4).$$
-From the last joint frame to the end effector, the left foot, the transformation is
+From the last joint frame to the end-effector, the left foot, the transformation is
 $$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
 
 ### Right leg chain
 As expected, the right leg is also symmetric to the left leg, with the following DH parameters.
 
-<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/3c3c0328-0c9b-4111-aeb2-8fc7c41da51e" width="800"> </p>
+<p align="center"> <img src="https://github.com/Adorno-Lab/Nao-robot/assets/50972618/054457e2-0efc-4fba-a750-120c29711d3f" width="100%"> </p>
 
 <div align="center">
 
