@@ -10,7 +10,7 @@ Here you will find material to help you work with the robot. They are based on t
 
 ### Other material
 
-* [Denavit‐Hartenberg parameters of NAO H25 V5](https://github.com/Adorno-Lab/Nao-robot/wiki/Denavit%E2%80%90Hartenberg-parameters-of-the-robot): describes the robot parameters using the Denavit-Hartenberg convention.
+* [Denavit‐Hartenberg parameters of NAO H25 V5](https://github.com/Adorno-Lab/Nao-robot/wiki/Denavit%E2%80%90Hartenberg-parameters-of-NAO-H25-V5): describes the robot parameters using the Denavit-Hartenberg convention.
 
 ---
 
