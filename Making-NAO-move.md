@@ -1,4 +1,4 @@
-> :bulb: TIP: if this is your first time controlling NAO, follow this tutorial in the order it is presented, instead of jumping directly to the section you think it is the right one for you. It will be easier to follow and to understand the methods and the example scripts.
+> :bulb: If this is your first time controlling NAO, follow this tutorial in the order it is presented, instead of jumping directly to the section you think it is the right one for you. It will be easier to follow and to understand the methods and the example scripts.
 
 There are a few options to control NAO's movements. First, you can send the robot to one of the [predefined postures](http://doc.aldebaran.com/2-1/family/robots/postures_robot.html) using the [ALRobotPosture](http://doc.aldebaran.com/2-1/naoqi/motion/alrobotposture.html#alrobotposture) module:
 
@@ -100,7 +100,7 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 * z-axis: [-30.0, +30.0] degrees
 
 ## Cartesian control
-> :warning: WARNING: if the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot.
+> :warning: **WARNING** If the desired motion is unfeasible, the robot can lose balance and fall, so be careful when trying cartesian control on the real robot.
 
 There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) and relative times or maximum speed fraction as parameters. The following table summarizes the options:
 
