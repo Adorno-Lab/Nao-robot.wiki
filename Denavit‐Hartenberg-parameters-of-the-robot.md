@@ -53,14 +53,14 @@ This chain is composed of five joints, from shoulder to wrist. The diagram of th
 | LShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                       | $\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
 | LElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$ | $0$                     | $-\pi/2$ <tr></tr> |
 | LElbowRoll     | 4 | $\theta_4$       | $0$                       | $0$                     | $\pi/2$ <tr></tr>  |
-| LWristYaw      | 5 | $\theta_5$       | $0$                       | $0$                     | $0$ <tr></tr>      |
+| LWristYaw      | 5 | $\theta_5$       | $\mathrm{LowerArmLength}$ | $0$                     | $0$ <tr></tr>      |
 
 </div>
 
 The transformation from torso to the first joint frame is
 $$T_z(\mathrm{ShoulderOffsetZ})T_y(\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
 The end-effector of the left arm chain is the left hand, and the transformation from the last joint frame to it is
-$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
+$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
 
 ### Right arm chain
 Similar to the left arm, this chain has also five joints, and is symmetric to the left arm, resulting in a similar set of DH parameters.
@@ -75,14 +75,14 @@ Similar to the left arm, this chain has also five joints, and is symmetric to th
 | RShoulderRoll  | 2 | $\theta_2+\pi/2$ | $0$                       | $-\mathrm{ElbowOffsetY}$ | $\pi/2$ <tr></tr>  |
 | RElbowYaw      | 3 | $\theta_3$       | $\mathrm{UpperArmLength}$ | $0$                      | $-\pi/2$ <tr></tr> |
 | RElbowRoll     | 4 | $\theta_4$       | $0$                       | $0$                      | $\pi/2$ <tr></tr>  |
-| RWristYaw      | 5 | $\theta_5$       | $0$                       | $0$                      | $0$ <tr></tr>      |
+| RWristYaw      | 5 | $\theta_5$       | $\mathrm{LowerArmLength}$ | $0$                      | $0$ <tr></tr>      |
 
 </div>
 
 The transformation from torso to the start of the chain is
 $$T_z(\mathrm{ShoulderOffsetZ})T_y(-\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
 The transformation from the last joint frame to the right hand is
-$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{LowerArmLength} + \mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
+$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
 
 ### Left leg chain
 The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that when controlling these chains. The diagram and the DH parameters of the left leg are below.
