@@ -15,11 +15,15 @@ With **cartesian control**, you can control the robot's effectors. An [_effector
 
 With **joint control**, you control directly the poses of the robot's joints or a chain of joints. To get the list of available joints in the robot, you can use the [getBodyNames()](http://doc.aldebaran.com/2-1/naoqi/motion/tools-general-api.html#ALMotionProxy::getBodyNames__ssCR) method. For NAO H25 they are listed in the following table
 
+<div align="center">
+
 | Chains |       Joints      |
 |:------|:-----------------|
 |  Head  | HeadYaw<br>HeadPitch |
 |  LArm / RArm | (L/R)ShoulderPitch<br>(L/R)ShoulderRoll<br>(L/R)ElbowYaw<br>(L/R)ElbowRoll<br>(L/R)WristYaw |
 |  LLeg / RLeg | (L/R)HipYawPitch<br>(L/R)HipRoll<br>(L/R)HipPitch<br>(L/R)KneePitch<br>(L/R)AnklePitch<br>(L/R)AnkleRoll |
+
+</div>
 
 The convention used for Roll Pitch Yaw is the XYZ, as shown below
 
@@ -100,12 +104,16 @@ According to the [example script](http://doc.aldebaran.com/2-1/dev/python/exampl
 
 There are four different methods available for [cartesian control](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#control-cartesian) of the robot. They differ in being blocking calls or not and having pose vectors or homogeneous transformation matrices (HTM) and relative times or maximum speed fraction as parameters. The following table summarizes the options:
 
+<div align="center">
+
 |Method|Properties and parameters|
 |--------------------------------:|---------------------------------------------------------------------|
 |  `positionInterpolations()` | blocking<br>pose vector<br>vector of relative times for the path points |
 | `transformInterpolations()` | blocking<br>HTM<br>vector of relative times for the path points         |
 |            `setPositions()` | non-blocking<br>pose vector<br>fraction of maximum speed                |
 |           `setTransforms()` | non-blocking<br>HTM<br>fraction of maximum speed                        |
+
+</div>
 
 The blocking methods provide smoother movements and you can control more than one effector with a single call of the method, which is not possible with `setPositions()` and `setTranforms()`. The blocking methods accept the attribute `post`, which makes them be executed in the background so you will be able to call another method simultaneously (check an example of using the `post` attribute [here](https://github.com/Adorno-Lab/Nao-robot/wiki/First-steps-programming-NAO-(Python-and-Ubuntu)#making-nao-walk-and-speak-at-the-same-time)). Aldebaran examples of cartesian control can be found [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-cartesian.html#use-cases).
 
@@ -205,12 +213,16 @@ time.sleep(1)
 ## Joint control
 There are also four methods to control the robot joints (or chains/groups of joints). As in the cartesian control, they differ in being blocking or non-blocking and the parameters they receive. The four methods are listed in the table below
 
+<div align="center">
+
 |Method|Properties and parameters|
 |--------------------------------:|------------------------------------------------------------------------------------------------------|
 |          `angleInterpolation()` | blocking<br>vector of relative times for the path points as parameter<br>absolute or relative angles |
 | `angleInterpolationWithSpeed()` | blocking<br>fraction of maximum speed as parameter<br>absolute angles                                |
 |                   `setAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>absolute angles                            |
 |                `changeAngles()` | non-blocking<br>fraction of maximum speed as parameter<br>relative angles                            |
+
+</div>
 
 ### `angleInterpolation()`
 To control a single joint, the HeadYaw for example, you can define a vector with target absolute angles or a target relative angle and call the [angleInterpolation()](http://doc.aldebaran.com/2-1/naoqi/motion/control-joint-api.html#ALMotionProxy::angleInterpolation__AL::ALValueCR.AL::ALValueCR.AL::ALValueCR.bCR) method specifying the relative time in seconds of each target. The last parameter specifies if the angles are absolute (True) or not (False):
