@@ -16,6 +16,8 @@ which means that $R_z(\pi)$ represents a rotation of $\pi$ radians around the $z
 $$R_z(\pi)T_x(1),$$
 respecting the order of transformations.
 
+If you are using [DQ Robotics](https://dqrobotics.github.io/) and Python, the robot is implemented [here](https://github.com/Adorno-Lab/Nao-robot/blob/main/robot-model/NaoRobot.py).
+
 ### Head chain
 
 This chain is composed of two joints, HeadYaw and HeadPitch, located at the same position in the robot. There are two end-effectors of interest: the two cameras, located on the top and bottom of the head. You can find more information about them [here](http://doc.aldebaran.com/2-1/family/robots/video_robot.html#robot-video). Below is the chain diagram, followed by the table with the DH parameters.
