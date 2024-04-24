@@ -8,12 +8,15 @@
 
 This tutorial will cover only the high level methods to control the robot's locomotion, _i.e._, `moveTo()`, `move()`, and `moveToward()`. To control the robot's footsteps, use the methods [`setFootSteps()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#ALMotionProxy::setFootSteps__std::vector:ss:CR.AL::ALValueCR.std::vector:float:CR.bCR) and [`setFootStepsWithSpeed()`](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk-api.html#ALMotionProxy::setFootStepsWithSpeed__std::vector:ss:CR.AL::ALValueCR.std::vector:float:CR.bCR).
 
+<div align="center">
 
 |Method|Properties and parameters|
 |-----:|-----|
 | `moveTo()` | blocking call<br>distances along x and y axes and angle around z |
 | `move()` | non-blocking call<br>velocities along x and y axes and around z |
 | `moveToward()` | non-blocking call<br>normalized velocities along x and y axes and around z |
+
+</div>
 
 The three methods can be used to configure the robot's gait, for example changing the height of its steps. You can find more about it [here](http://doc.aldebaran.com/2-1/naoqi/motion/control-walk.html#move-config).
 
