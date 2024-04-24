@@ -1,4 +1,4 @@
-> :memo: Note: The reader is assumed to be familiar with the Denavit-Hartenberg parameters convention and its usual nomenclature. For more information, please refer to Spong et al. (2006) and Siciliano et al. (2009).
+> :memo: The reader is assumed to be familiar with the Denavit-Hartenberg parameters convention and its usual nomenclature. For more information, please refer to Spong et al. (2006) and Siciliano et al. (2009).
 > - Spong, M. W.; Hutchinson, S.; and Vidyasagar, M. 2006. _Robot Modeling and Control_. New York, NY: Wiley.
 > - Siciliano, B.; Sciavicco, L.; Villani, L.; and Oriolo, G. 2009. _Robotics_. London: Springer London. 
 
