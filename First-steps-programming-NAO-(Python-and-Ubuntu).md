@@ -1,6 +1,4 @@
-_Note: This tutorial was tested on a Ubuntu 20.04.6 LTS (64 bits) machine with the NAOqi 2.8.6 Python SDK._
-
----
+> :warning: This tutorial was tested on a Ubuntu 20.04.6 LTS (64 bits) machine with the NAOqi 2.8.6 Python SDK.
 
 First, download the Python SDK from the [website](https://www.aldebaran.com/en/support/nao-6/downloads-softwares) and extract the tar.gz.
 
