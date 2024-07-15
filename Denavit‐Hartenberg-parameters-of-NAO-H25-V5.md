@@ -9,11 +9,11 @@ The image below shows the robot NAO H25 V5 (our robot) in the zero posture (i.e.
 The joints names given by Aldebaran will be needed to monitor and control the robot. However, we found some of the names, which include the words _roll_, _pitch_, and _yaw_, somewhat confusing, even with the documentation explicitly saying that the convention is XYZ-RPY. So, our suggestion is that you do not get too attached to the name of the joint, and follow the diagrams from the documentation and the frames of the DH models shown here to understand the movement of each one. Check the diagrams in the documentation about the [links](http://doc.aldebaran.com/2-1/family/nao_h25/links_h25.html) and [joints](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#h25-joints) of the robot.
 
 The torso frame is the reference of all five chains. After we obtain the Denavit-Hartenberg (DH) parameters of each chain, we obtain the transformations from torso to the first joint and from the last joint to the end-effector. A translation is represented by
-$$T_\mathrm{axis}(\mathrm{distance}).$$
+$T_\mathrm{axis}(\mathrm{distance}).$
 For example, $T_x(1)$ represents a translation of $1$ meter along the $x$-axis. Similarly, a rotation is represented by 
-$$R_\mathrm{axis}(\mathrm{angle}),$$
+$R_\mathrm{axis}(\mathrm{angle}),$
 which means that $R_z(\pi)$ represents a rotation of $\pi$ radians around the $z$-axis. A sequence of movements, for example a rotation followed by a translation, is represented by 
-$$R_z(\pi)T_x(1),$$
+$R_z(\pi)T_x(1),$
 respecting the order of transformations.
 
 If you are using [DQ Robotics](https://dqrobotics.github.io/) and Python, the robot is implemented [here](https://github.com/Adorno-Lab/Nao-robot/blob/main/robot-model/NaoRobot.py).
@@ -35,12 +35,12 @@ This chain is composed of two joints, HeadYaw and HeadPitch, located at the same
 </div>
 
 Considering the torso as the reference frame, the transformation from torso to the beginning of the chain is a translation of $\mathrm{NeckOffsetZ}$ along the $z$-axis, i.e., 
-$$T_z(\mathrm{NeckOffsetZ}).$$
+$T_z(\mathrm{NeckOffsetZ}).$
 
 You can use the same chain and DH parameters for both cameras, just choose the correct transformation from the last joint frame to the end-effector. If using the top camera as the end-effector, the transformation from the last joint frame to it is
-$$R_x(\pi/2)T_z(\mathrm{TopCameraZ})T_x(\mathrm{TopCameraX})R_y(\mathrm{TopCameraWY}).$$
+$R_x(\pi/2)T_z(\mathrm{TopCameraZ})T_x(\mathrm{TopCameraX})R_y(\mathrm{TopCameraWY}).$
 And if the end-effector of interest is the bottom camera, the transformation is 
-$$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{BottomCameraWY}).$$
+$R_x(\pi/2)T_z(\mathrm{BottomCameraZ})T_x(\mathrm{BottomCameraX})R_y(\mathrm{BottomCameraWY}).$
 
 ### Left arm chain
 This chain is composed of five joints, from shoulder to wrist. The diagram of the left arm chain and the table with its DH parameters are shown below.
@@ -60,9 +60,9 @@ This chain is composed of five joints, from shoulder to wrist. The diagram of th
 </div>
 
 The transformation from torso to the first joint frame is
-$$T_z(\mathrm{ShoulderOffsetZ})T_y(\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
+$T_z(\mathrm{ShoulderOffsetZ})T_y(\mathrm{ShoulderOffsetY})R_x(-\pi/2).$
 The end-effector of the left arm chain is the left hand, and the transformation from the last joint frame to it is
-$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
+$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$
 
 ### Right arm chain
 Similar to the left arm, this chain has also five joints, and is symmetric to the left arm, resulting in a similar set of DH parameters.
@@ -82,9 +82,9 @@ Similar to the left arm, this chain has also five joints, and is symmetric to th
 </div>
 
 The transformation from torso to the start of the chain is
-$$T_z(\mathrm{ShoulderOffsetZ})T_y(-\mathrm{ShoulderOffsetY})R_x(-\pi/2).$$
+$T_z(\mathrm{ShoulderOffsetZ})T_y(-\mathrm{ShoulderOffsetY})R_x(-\pi/2).$
 The transformation from the last joint frame to the right hand is
-$$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$$
+$R_x(-\pi/2)R_z(-\pi/2)T_x(\mathrm{HandOffsetX})T_z(-\mathrm{HandOffsetZ}).$
 
 ### Left leg chain
 The legs have the longest chains, with six joints each. However, as said in the robot [documentation](http://doc.aldebaran.com/2-1/family/nao_h25/joints_h25.html#pelvis-joints), _"LHipYawPitch and RHipYawPitch are physically just one motor so they cannot be controlled independently. In case of conflicting orders, LHipYawPitch always takes the priority"_. So remember that when controlling these chains. The diagram and the DH parameters of the left leg are below.
@@ -105,9 +105,9 @@ The legs have the longest chains, with six joints each. However, as said in the 
 </div>
 
 The transformation from torso to the pelvis joint frame, the first of the chain, is
-$$T_y(\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(-\pi/4).$$
+$T_y(\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(-\pi/4).$
 From the last joint frame to the end-effector, the left foot, the transformation is
-$$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
+$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$
 
 ### Right leg chain
 As expected, the right leg is also symmetric to the left leg, with the following DH parameters.
@@ -128,6 +128,6 @@ As expected, the right leg is also symmetric to the left leg, with the following
 </div>
 
 The transformation from torso to the first joint frame is
-$$T_y(-\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(\pi/4).$$
+$T_y(-\mathrm{HipOffsetY})T_z(-\mathrm{HipOffsetZ})R_x(\pi/4).$
 And, finally, the transformation from the last joint frame to the right foot is
-$$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$$
+$R_y(\pi/2)R_z(\pi)T_z(-\mathrm{FootHeight}).$
