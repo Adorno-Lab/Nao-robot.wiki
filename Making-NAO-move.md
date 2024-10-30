@@ -38,7 +38,7 @@ For complete examples, check the scripts listed below:
 
 ## Cartesian control with Whole Body Balancer
 
-[Whole Body Balancer](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html) is a tool to generate safe and natural motion, taking into account all joints of the robot and not only the ones that are being directly controlled. During the movement, [the next conditions are followed](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html#case-3-safe-cartesian-control):
+[Whole Body Balancer](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html) is a tool to generate safe and natural motion, taking into account all joints of the robot and not only the ones that are being directly controlled. During the movement, [the following conditions are followed](http://doc.aldebaran.com/2-1/naoqi/motion/control-wholebody.html#case-3-safe-cartesian-control):
 * Keep the two feet fixed and on the ground,
 * Keep balance,
 * Redundancy (reach the target by keeping the pose as similar as possible to the init pose).
